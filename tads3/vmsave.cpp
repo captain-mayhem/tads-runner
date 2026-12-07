@@ -423,14 +423,36 @@ int CVmSaveFile::restore(VMG_ CVmFile *fp)
 
     /* we're done with the fixup table, so delete it if we created one */
     if (fixups != 0)
+    {
+        /* 
+         *   if the restore failed, release the IDs that were allocated for
+         *   objects we never got to - they don't contain objects, so the
+         *   reset below couldn't garbage-collect them 
+         */
+        if (err != 0)
+            fixups->free_uncreated(vmg0_);
+
         delete fixups;
+    }
 
     /* restore the garbage collector's enabled state */
     G_obj_table->enable_gc(vmg_ old_gc_enabled);
 
     /* if any error occurred, throw the error */
     if (err != 0)
+    {
+        /*
+         *   The object table has already been reset and partially loaded
+         *   from the file, and the post-load initialization (which caches
+         *   the superclass pointers) hasn't run, so the VM can't run byte
+         *   code safely in this state - not even to dispatch the exception.
+         *   Reset to the initial image file state, as on a restart.
+         */
+        reset(vmg0_);
+
+        /* now throw the error */
         err_throw(err);
+    }
 
     /* 
      *   explicitly run garbage collection, since any dynamic objects that

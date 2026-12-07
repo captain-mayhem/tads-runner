@@ -1381,6 +1381,9 @@ struct obj_fixup_entry
 
     /* new ID */
     vm_obj_id_t new_id;
+
+    /* has the object for the new ID been created yet? */
+    int created;
 };
 
 /*
@@ -1424,6 +1427,17 @@ public:
 
     /* fix an array of portable VMB_OBJECT_ID fields */
     void fix_vmb_obj_array(VMG_ char *p, size_t cnt);
+
+    /* note that the object for the given old ID has been created */
+    void mark_created(vm_obj_id_t old_id);
+
+    /* 
+     *   Release the new IDs of all objects that haven't been created.  A
+     *   failed restore must do this before running byte code or garbage
+     *   collection, since the IDs are marked as in use but don't contain an
+     *   object yet. 
+     */
+    void free_uncreated(VMG0_);
 
 private:
     /* find an entry given the old object ID */
@@ -2024,6 +2038,13 @@ public:
         return (obj != VM_INVALID_OBJ
                 && get_entry(obj)->in_root_set_);
     }
+
+    /* 
+     *   Return an allocated ID whose object was never constructed to the
+     *   free list.  Unlike delete_entry(), this doesn't notify the object,
+     *   since there's no object to notify.  
+     */
+    void free_unconstructed_id(vm_obj_id_t id);
 
     /*
      *   Mark the given object as referenced, and recursively mark all of

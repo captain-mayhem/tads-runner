@@ -1845,6 +1845,26 @@ void CVmObjTable::delete_entry(VMG_ vm_obj_id_t id, CVmObjPageEntry *entry)
 
 
 /*
+ *   Free an allocated object ID that never had an object constructed in it 
+ */
+void CVmObjTable::free_unconstructed_id(vm_obj_id_t id)
+{
+    CVmObjPageEntry *entry = get_entry(id);
+
+    /* mark the entry as free; it's not in the root set if it's free */
+    entry->free_ = TRUE;
+    entry->in_root_set_ = FALSE;
+
+    /* link it into the head of the free list, as in delete_entry() */
+    entry->next_obj_ = first_free_;
+    if (first_free_ != VM_INVALID_OBJ)
+        get_entry(first_free_)->ptr_.prev_free_ = id;
+    entry->ptr_.prev_free_ = VM_INVALID_OBJ;
+    first_free_ = id;
+}
+
+
+/*
  *   allocate a new page of objects 
  */
 void CVmObjTable::alloc_new_page()
@@ -2628,6 +2648,35 @@ void CVmObjFixup::add_fixup(vm_obj_id_t old_id, vm_obj_id_t new_id)
     /* store it */
     entry->old_id = old_id;
     entry->new_id = new_id;
+
+    /* the object hasn't been created yet */
+    entry->created = FALSE;
+}
+
+/*
+ *   note that the object for an old ID has been created 
+ */
+void CVmObjFixup::mark_created(vm_obj_id_t old_id)
+{
+    obj_fixup_entry *entry = find_entry(old_id);
+    if (entry != 0)
+        entry->created = TRUE;
+}
+
+/*
+ *   release the new IDs of objects that were never created 
+ */
+void CVmObjFixup::free_uncreated(VMG0_)
+{
+    for (ulong i = 0 ; i < used_ ; ++i)
+    {
+        obj_fixup_entry *entry = get_entry(i);
+        if (entry->new_id != VM_INVALID_OBJ && !entry->created)
+        {
+            G_obj_table->free_unconstructed_id(entry->new_id);
+            entry->created = TRUE;
+        }
+    }
 }
 
 /*
@@ -3041,10 +3090,17 @@ int CVmObjTable::restore(VMG_ CVmFile *fp, CVmObjFixup **fixups)
              *   object number - fix up the object ID to the new numbering
              *   system 
              */
+            vm_obj_id_t old_id = id;
             id = (*fixups)->get_new_id(vmg_ id);
 
             /* create the object */
             G_meta_table->create_for_restore(vmg_ meta_idx, id);
+
+            /* 
+             *   note that it exists now, so that a failed restore releases
+             *   only the IDs of objects that were never created 
+             */
+            (*fixups)->mark_created(old_id);
         }
 
         /* read the object's data */
