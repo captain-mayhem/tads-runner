@@ -55,6 +55,7 @@ Tests live in `tests/` and run against a Glk implementation (Remglk), driven by 
 `runtests.sh` builds the `glk/` directory standalone (`cmake -DGlkLibPath=remglk -S../glk/ -Bbuild/`), producing `tadsr`, then replays `.regtest` transcripts against it:
 - `tests/ditch.gam.regtest` — TADS 2 test game (`ditch.gam`)
 - `tests/ditch3.t3.regtest` — TADS 3 test game (`ditch3.t3`)
+- `tests/german/test.t3.regtest` — test game for the German adv3 module (`tads3/lib/adv3/de_de`, see its README.md). Rebuild `german/test.t3` with `tests/german/build.sh` after changing the module; CI only replays the compiled game.
 
 To run a single test manually after `prepare.sh`, use `python regtest.py -i <path-to-tadsr> <name>.regtest -t 20` from `tests/`. Only run `prepare.sh`/`runtests.sh` on Linux/WSL (they assume a POSIX shell, `curl`, `tar`, `make`, and `nproc`).
 

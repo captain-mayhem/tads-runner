@@ -14,5 +14,7 @@ echo 'TADS 2'
 python regtest.py -i build/tadsr ditch.gam.regtest -t 20
 echo 'TADS 3'
 python regtest.py -i build/tadsr ditch3.t3.regtest -t 20
+echo 'TADS 3, German library'
+python regtest.py -i build/tadsr german/test.t3.regtest -t 20
 
 rm tadstest.glksave

@@ -1,0 +1,198 @@
+** game: german/test.t3
+** remformat: yes
+
+* start
+
+Zelle
+Eine kahle Zelle mit grauen Wänden.
+Du siehst einen grünen Apfel, eine alte Lampe, eine hölzerne Kiste, einen wackligen Stuhl, eine graue Mütze, eine kleine Taschenlampe, eine harte Pritsche, einen roten Ball, ein blaues Buch und ein rotes Buch hier.
+
+> i
+Du hast nichts dabei.
+
+> nimm dich
+Du kannst dich nicht nehmen.
+
+> nimm den roten ball
+Genommen.
+
+> lass ihn fallen
+Fallen gelassen.
+
+> leg den ball ab
+Du hast den roten Ball nicht.
+
+> x
+Was willst du untersuchen?
+
+> xyzzy
+Das Wort „xyzzy“ braucht man in dieser Geschichte nicht.
+
+* cases
+
+> nimm buch
+Was ist gemeint: das rote Buch oder das blaue Buch?
+
+> blaues
+Genommen.
+
+> zieh die mütze an
+(zuerst nimmst du die graue Mütze)
+In Ordnung, du trägst jetzt die graue Mütze.
+
+> i
+Du hast ein blaues Buch dabei und trägst eine graue Mütze.
+
+> lies buch
+Darin geht es um Roboter.
+
+> x buch
+Ein blaues Buch mit dem Titel „Robotik“.
+
+> zieh mütze aus
+In Ordnung, du trägst die graue Mütze nicht mehr.
+
+* containers
+
+>{include} cases
+
+> öffne die kiste
+Beim Öffnen der hölzernen Kiste kommt ein kleiner Schlüssel zum Vorschein.
+
+> leg ball in kiste
+(zuerst nimmst du den roten Ball)
+Erledigt.
+
+> x kiste
+Sie ist offen und enthält einen kleinen Schlüssel und einen roten Ball.
+
+> lege lampe auf tisch
+(zuerst nimmst du die alte Lampe)
+Erledigt.
+
+> x tisch
+Auf dem Tisch ist eine alte Lampe.
+
+> nimm alles aus der kiste
+kleiner Schlüssel: Genommen.
+roter Ball: Genommen.
+
+* doors
+
+>{include} containers
+
+> n
+(zuerst versuchst du, die Tür zu öffnen)
+Die Tür scheint abgeschlossen zu sein.
+
+> schließ die tür auf
+(mit dem kleinen Schlüssel)
+Aufgeschlossen.
+
+> öffne tür
+Geöffnet.
+
+> geh nach süden
+In diese Richtung kannst du nicht gehen.
+Der einzige sichtbare Ausgang führt nach Norden.
+
+* postures
+
+> setz dich auf den stuhl
+In Ordnung, du sitzt jetzt auf dem wackligen Stuhl.
+
+> schau
+Zelle (sitzend auf dem wackligen Stuhl)
+
+> steh auf
+In Ordnung, du stehst jetzt.
+
+> leg dich auf die pritsche
+In Ordnung, du liegst jetzt auf der harten Pritsche.
+
+> steig aus
+(von der harten Pritsche)
+In Ordnung, du bist nicht mehr auf der harten Pritsche.
+
+* devices
+
+> nimm taschenlampe
+Genommen.
+
+> schalte die taschenlampe ein
+In Ordnung, die kleine Taschenlampe ist jetzt an.
+
+> i lang
+Du hast dabei:
+eine kleine Taschenlampe (leuchtend)
+
+> mach sie aus
+In Ordnung, die kleine Taschenlampe ist jetzt aus.
+
+> schalte lampe ein
+Die alte Lampe kannst du nicht einschalten.
+
+> zünde lampe an
+Womit willst du die alte Lampe anzünden?
+
+> iss den apfel
+(zuerst nimmst du den grünen Apfel)
+Du isst den grünen Apfel.
+
+> zerbrich stuhl
+Es hätte keinen Sinn, den wackligen Stuhl kaputtzumachen.
+
+> spring über den tisch
+Du kannst nicht über den Tisch springen.
+
+* npc
+
+>{include} doors
+
+> n
+Flur
+Die müde Wache steht hier.
+
+> frag die wache nach dem schlüssel
+„Den Schlüssel hast du nicht von mir“, sagt die Wache.
+
+> erzähl wache von lampe
+Die Wache gähnt nur.
+
+> wache, nimm ball
+Die Wache gähnt nur.
+
+> folge wache
+Die müde Wache ist doch hier.
+
+> greif wache an
+Du kannst die müde Wache nicht angreifen.
+
+> küsse die wache
+Das würde der müden Wache wohl nicht gefallen.
+
+* system
+
+> ausgänge aus
+Die Ausgänge werden weder in der Statuszeile noch in der Raumbeschreibung gezeigt.
+
+> fußnoten
+Die aktuelle Einstellung ist FUSSNOTEN MITTEL
+
+> tipps aus
+Tipps sind jetzt ausgeschaltet.
+
+> hilfe
+Diese Geschichte hat leider keine eingebauten Hilfen.
+
+* numbers
+
+> zahlen
+21: einundzwanzig
+101: einhunderteins
+2024: zweitausendvierundzwanzig
+2000000: zwei Millionen
+-5: minus fünf
+3: dritte, 3.
+7: siebte, 7.
+20: zwanzigste, 20.
