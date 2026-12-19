@@ -196,3 +196,52 @@ Diese Geschichte hat leider keine eingebauten Hilfen.
 3: dritte, 3.
 7: siebte, 7.
 20: zwanzigste, 20.
+
+* objektfolge
+
+>{include} npc
+
+> zeig der wache den schlüssel
+Die Wache gähnt nur.
+
+> zeig den schlüssel der wache
+Die Wache gähnt nur.
+
+> zeig wache schlüssel
+Die Wache gähnt nur.
+
+> gib den schlüssel der wache
+Die Wache gähnt nur.
+
+> gib wache schlüssel
+Die Wache gähnt nur.
+
+* pronomen
+
+> nimm alles
+
+> lass alles fallen
+alte Lampe: Fallen gelassen.
+
+> nimm die lampe
+Genommen.
+
+> untersuche sie
+Eine alte, rostige Lampe.
+!Apfel
+
+* anleitung
+
+> anleitung
+Die Anleitung ist lang.
+
+> nein
+Abgebrochen.
+
+* neustart
+
+> neu starten
+Willst du wirklich von vorn anfangen?
+
+> j
+Eine kahle Zelle mit grauen Wänden.

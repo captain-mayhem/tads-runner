@@ -33,23 +33,28 @@ t3make -a -FL tads3/lib -FI tads3/include -I tads3/lib/adv3 -I tads3/lib/adv3/de
 **Done:**
 - de_de.t: grammar, inflection (cases, genders, articles, adjective endings), the parser's German words, and all 205 verb rules. Imperative and infinitive forms are accepted, as are separable verbs ("schließ die Tür auf", "die Tür aufschließen").
 - msg_neu.t: all library messages, listers and finish options.
+- instruct.t: the INSTRUCTIONS command (ANLEITUNG), with German example commands that the parser accepts. The menu version (`-D INSTRUCTIONS_MENU`) has German chapter titles.
+- The parser uses the article's case to tell the objects apart: "zeig dem Zauberer die Rolle" and "zeig die Rolle dem Zauberer" both show the scroll to the wizard. Without articles ("gib Wache Geld"), the recipient comes first, as usual in German. "gib den Ball der Wache" (thing first, no preposition) is accepted too.
+- "sie" refers to the most recently mentioned feminine object or list: after "nimm alles. lass alles fallen. nimm die Lampe", "untersuche sie" examines the lamp.
 - Numbers: spelled-out numbers ("einundzwanzig", "zwei Millionen"), ordinals ("dritte", "3."), "." as the thousands separator and "," as the decimal point.
 - `<q>` is rendered as „…“, and nested quotes as ‚…‘.
 - tests/german: a test game (test.t) and a regtest transcript (test.t3.regtest), run by tests/runtests.sh.
 
 **Checked:**
-- t3make builds the test game with 0 errors and 0 warnings (Windows, the build in build/install/vs).
-- The regtest passes on Linux (WSL) against tadsr with Remglk: `python3 regtest.py -i build/tadsr german/test.t3.regtest -t 20` from tests/. It covers looking, inventory, taking and dropping, disambiguation, wearing, containers, surfaces, locked doors with keys, postures, devices, eating, an NPC with topics and orders, the system commands, and numbers.
+- t3make builds the test game with 0 errors and 0 warnings (Windows, the build in build/default; tests/german/build.sh and run.sh take another one from `TADS_BIN`).
+- The regtest passes on Linux (WSL) against tadsr with Remglk: `python3 regtest.py -i build/tadsr german/test.t3.regtest -t 20` from tests/. It covers looking, inventory, taking and dropping, disambiguation, wearing, containers, surfaces, locked doors with keys, postures, devices, eating, an NPC with topics and orders, the system commands, numbers, the object order of ZEIG and GIB, "sie" after a plural command, ANLEITUNG, and NEU STARTEN with "j".
 - More commands were tried by hand with t3run (`-plain -cs utf-8`): about 150 inputs in all. Among them were the remaining verb groups (push, pull, turn, break, clean, attach, screw, jump, climb, exits modes, footnotes, tips, notify, inventory tall) and ASCII spellings ("druecke", "oeffne", "schluessel").
 
 **Not checked:**
-- instruct.t (the INSTRUCTIONS command) is still in English.
+- All example commands in instruct.t were run in a game with matching objects. Only the plain-text version of the instructions was shown, not the menu version.
 - Many verb rules only compiled: consult, type, enter on, pour, plug, fasten, push travel, the record and replay commands, save and restore with a file name.
 - Hints, menus, scoring with achievements, footnotes in use, and the HTML interpreters (only plain text was run).
 - Games with a third-person or past-tense narrator: the messages are written for "du" in the present tense.
 
 **Worth knowing:**
 - Not supported: the possessive genitive with names ("Bobs Buch").
+- Two objects without articles and the thing first ("zeig Rolle Zauberer") are read the other way round, since nothing marks the case. With articles, both orders work.
+- Yes/no questions accept "j" (and "y"). The game's metadata language (GameInfo) is de-DE.
 - The verb table for `{verb}` parameters only covers common verbs. For anything else, write the slash form.
 - Suggested topic names (`SuggestedAskTopic` and the like) must be written in the case their preposition takes: "nach dem Schlüssel" takes the dative, so the name is `'dem Schlüssel'`.
 - The finish options now use German keywords: NEU STARTEN, LADEN, ZURÜCKNEHMEN, BEENDEN, DANKSAGUNG, ALLE PUNKTE.

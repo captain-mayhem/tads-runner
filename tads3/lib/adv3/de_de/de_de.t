@@ -51,7 +51,7 @@
  *   Fill in the default language for the GameInfo metadata class.
  */
 modify GameInfoModuleID
-    languageCode = 'en-US'
+    languageCode = 'de-DE'
 ;
 
 /* ------------------------------------------------------------------------ */
@@ -79,11 +79,12 @@ yesOrNo()
     "<.commandmid>";
 
     /*
-     *   If they answered with something starting with 'Y', it's
-     *   affirmative, otherwise it's negative.  In reading the response,
-     *   ignore any leading whitespace.
+     *   If they answered with something starting with 'J' (for "ja"),
+     *   it's affirmative, otherwise it's negative.  We also accept 'Y', for
+     *   players used to English games.  In reading the response, ignore
+     *   any leading whitespace.
      */
-    return rexMatch('<space>*[yY]', str) != nil;
+    return rexMatch('<space>*[jJyY]', str) != nil;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -2009,6 +2010,12 @@ modify Actor
 
             /* forget any 'it' */
             setIt(nil);
+
+            /* 
+             *   "sie" is both 'her' and 'them', so forget any 'her' too;
+             *   otherwise an older 'her' would compete with the list 
+             */
+            setHer(nil);
         }
         else if (lst.length() == 1)
         {
@@ -2075,8 +2082,12 @@ modify Actor
             setIt(subLst);
         if ((subLst = lst.subset({x: x.canMatchHim})).length() > 0)
             setHim(subLst);
+        local gotHer = nil;
         if ((subLst = lst.subset({x: x.canMatchHer})).length() > 0)
+        {
             setHer(subLst);
+            gotHer = true;
+        }
 
         /*
          *   set 'them' to the potential 'them' matches, if we didn't
@@ -2084,7 +2095,20 @@ modify Actor
          */
         if (!gotThem
             && (subLst = lst.subset({x: x.canMatchThem})).length() > 0)
+        {
             setThem(subLst);
+            gotThem = true;
+        }
+
+        /* 
+         *   "sie" is both 'her' and 'them'.  If we set only one of the
+         *   two, forget the other, so that "sie" refers to the objects of
+         *   this command rather than to older ones. 
+         */
+        if (gotHer && !gotThem)
+            setThem(nil);
+        else if (gotThem && !gotHer)
+            setHer(nil);
     }
 
     /*
@@ -2153,6 +2177,17 @@ modify Actor
         /* check for third-person plural usage */
         if (obj.canMatchThem)
             setThem([obj]);
+
+        /* 
+         *   "sie" is both 'her' and 'them'.  If we set only one of the
+         *   two, forget the other, so that "sie" refers to this object
+         *   rather than to an older one ("nimm alles. nimm die Kiste.
+         *   öffne sie" opens the box). 
+         */
+        if (obj.canMatchHer && !obj.canMatchThem)
+            setThem(nil);
+        else if (obj.canMatchThem && !obj.canMatchHer)
+            setHer(nil);
     }
 
     /* set a possessive anaphor */
@@ -5286,6 +5321,178 @@ grammar qualifiedNounPhrase(main):
 
 /* ------------------------------------------------------------------------ */
 /*
+ *   Grammatical case of noun phrases.  German marks the case on the
+ *   article, so it often tells which object is which where the word order
+ *   doesn't: in "zeig dem Zauberer die Schriftrolle", "dem" can only be
+ *   dative, so the wizard is the one being shown something.  Both orders
+ *   of the objects are valid German, so the verb rules accept both, and
+ *   the parser would otherwise just take the first rule that matches.
+ *
+ *   The noun phrase rules with an article store it in deArt_ and mark
+ *   themselves with deCaseHead.  For each command in a match tree, we
+ *   compare the article of each object with the case its slot takes, as
+ *   given by the action's verbPhrase, and count the articles that can't
+ *   be in that case.  The command ranking prefers the reading with fewer
+ *   such mismatches.  A phrase without an article tells us nothing, so it
+ *   never counts as a mismatch.
+ */
+deCaseCheck: object
+    /* the cases each singular article can be in (1-4: nom, akk, dat, gen) */
+    singularCases = static ['der' -> [1, 3, 4], 'die' -> [1, 2],
+                            'das' -> [1, 2], 'den' -> [2], 'dem' -> [3],
+                            'des' -> [4], 'ein' -> [1, 2], 'eine' -> [1, 2],
+                            'einen' -> [2], 'einem' -> [3],
+                            'einer' -> [3, 4], 'eines' -> [4]]
+
+    /* the cases each plural article can be in */
+    pluralCases = static ['die' -> [1, 2], 'den' -> [3], 'der' -> [4]]
+
+    /* count the case mismatches in a match tree */
+    countMismatches(prod)
+    {
+        local cnt = 0;
+
+        /* only grammar match objects have subtrees */
+        if (dataType(prod) != TypeObject)
+            return 0;
+
+        /* if this is a command, check the case of each of its objects */
+        if (prod.ofKind(Action)
+            && dataType(prod.verbPhrase) == TypeSString)
+        {
+            local specs = deVerbPhrase.parse(prod.verbPhrase)[5];
+
+            /* the first object is the direct object */
+            if (specs.length() >= 1 && prod.propDefined(&dobjMatch))
+                cnt += countSlot(prod.dobjMatch, specs[1][2]);
+
+            /* the second is the indirect object or the topic */
+            if (specs.length() >= 2)
+            {
+                if (prod.propDefined(&iobjMatch) && prod.iobjMatch != nil)
+                    cnt += countSlot(prod.iobjMatch, specs[2][2]);
+                else if (prod.propDefined(&topicMatch))
+                    cnt += countSlot(prod.topicMatch, specs[2][2]);
+            }
+        }
+
+        /* check any further commands in the subtree */
+        local info = prod.grammarInfo();
+        if (info != nil)
+        {
+            for (local i = 2 ; i <= info.length() ; ++i)
+                cnt += countMismatches(info[i]);
+        }
+
+        /* return the total */
+        return cnt;
+    }
+
+    /* count the commands in a match tree that use a recipient-first rule */
+    countRecipientFirst(prod)
+    {
+        local cnt = 0;
+        if (dataType(prod) != TypeObject)
+            return 0;
+        if (prod.ofKind(Action) && prod.propDefined(&deRecipientFirst)
+            && prod.deRecipientFirst)
+            ++cnt;
+        local info = prod.grammarInfo();
+        if (info != nil)
+        {
+            for (local i = 2 ; i <= info.length() ; ++i)
+                cnt += countRecipientFirst(info[i]);
+        }
+        return cnt;
+    }
+
+    /*
+     *   Count the mismatches in one object slot's noun phrase, given the
+     *   case it takes.  We stop at the first phrase with an article on each
+     *   branch, so that the articles of nested phrases ("in der Kiste",
+     *   "von dem Tisch") don't count.
+     */
+    countSlot(prod, kase)
+    {
+        local cnt = 0;
+
+        /* only grammar match objects have articles */
+        if (dataType(prod) != TypeObject)
+            return 0;
+
+        /* if this phrase can have an article, check it and stop */
+        if (prod.propDefined(&deCaseHead) && prod.deCaseHead)
+        {
+            local art = prod.deArt_;
+            if (dataType(art) == TypeSString)
+            {
+                local cases = (prod.propDefined(&deArtPlural)
+                               && prod.deArtPlural
+                               ? pluralCases : singularCases)[art.toLower()];
+                if (cases != nil && cases.indexOf(kase) == nil)
+                    ++cnt;
+            }
+            return cnt;
+        }
+
+        /* otherwise, check the phrases it's made of */
+        local info = prod.grammarInfo();
+        if (info != nil)
+        {
+            for (local i = 2 ; i <= info.length() ; ++i)
+                cnt += countSlot(info[i], kase);
+        }
+
+        /* return the total */
+        return cnt;
+    }
+;
+
+/* the ranking criterion that prefers readings whose cases fit */
+rankByCaseMismatch: CommandRankingByProblem prop_ = &deCaseMismatchCount;
+
+/*
+ *   The last resort for two objects without articles: "zeig Bob Ball" and
+ *   "gib Bob Ball" match both the rule with the direct object first and
+ *   the one with the recipient first, and nothing tells them apart.  The
+ *   usual German order for two nouns is the recipient (dative) before the
+ *   thing (accusative), so prefer the rules marked deRecipientFirst.
+ */
+rankByObjectOrder: CommandRankingCriterion
+    comparePass2(a, b)
+    {
+        return a.deRecipientFirstCount - b.deRecipientFirstCount;
+    }
+;
+
+modify CommandRanking
+    /* the number of articles whose case doesn't fit their object slot */
+    deCaseMismatchCount = 0
+
+    /* the number of commands that use a recipient-first rule */
+    deRecipientFirstCount = 0
+
+    /* count the case mismatches and the recipient-first rules as well */
+    calcRanking(resolveArguments)
+    {
+        inherited(resolveArguments);
+        deCaseMismatchCount = deCaseCheck.countMismatches(match);
+        deRecipientFirstCount = deCaseCheck.countRecipientFirst(match);
+    }
+
+    /*
+     *   Consider the case just before the structural weaknesses (such as
+     *   truncated words): a reading that resolves the objects better
+     *   still wins, but between readings that resolve equally well, the
+     *   one whose articles fit their cases is the one the player meant.
+     */
+    rankingCriteria = static (inherited().insertAt(
+        inherited().indexOf(rankByWeakness), rankByCaseMismatch)
+                              .append(rankByObjectOrder))
+;
+
+/* ------------------------------------------------------------------------ */
+/*
  *   Singular qualified noun phrase.
  */
 
@@ -5295,18 +5502,26 @@ grammar qualifiedNounPhrase(main):
  *   interpret "take box" as though it were "take the box").
  */
 grammar qualifiedSingularNounPhrase(definite):
-    ('der' | 'die' | 'das' | 'den' | 'dem' | 'des' | )
+    ('der'->deArt_ | 'die'->deArt_ | 'das'->deArt_ | 'den'->deArt_
+     | 'dem'->deArt_ | 'des'->deArt_ | )
     indetSingularNounPhrase->np_
     : DefiniteNounProd
+
+    /* our article tells our case; see deCaseCheck */
+    deCaseHead = true
 ;
 
 /*
  *   A singular qualified noun phrase with an explicit indefinite article.
  */
 grammar qualifiedSingularNounPhrase(indefinite):
-    ('ein' | 'eine' | 'einen' | 'einem' | 'einer' | 'eines')
+    ('ein'->deArt_ | 'eine'->deArt_ | 'einen'->deArt_ | 'einem'->deArt_
+     | 'einer'->deArt_ | 'eines'->deArt_)
     indetSingularNounPhrase->np_
     : IndefiniteNounProd
+
+    /* our article tells our case; see deCaseCheck */
+    deCaseHead = true
 ;
 
 /*
@@ -5346,11 +5561,15 @@ grammar qualifiedSingularNounPhrase(anyPlural):
  *   article.
  */
 grammar qualifiedSingularNounPhrase(theOneIn):
-    ('der' | 'die' | 'das' | 'den' | 'dem')
+    ('der'->deArt_ | 'die'->deArt_ | 'das'->deArt_ | 'den'->deArt_
+     | 'dem'->deArt_)
     ('in' | 'im' | 'auf' | 'aus' | 'von' | 'vom' | 'unter' | 'hinter'
      | 'an' | 'am' | 'bei' | 'beim')
     completeNounPhraseWithoutAll->cont_
     : VagueContainerDefiniteNounPhraseProd
+
+    /* our article tells our case; see deCaseCheck */
+    deCaseHead = true
 
     /*
      *   our main phrase is simply 'eins' (so disambiguation prompts will
@@ -5519,14 +5738,24 @@ grammar implicitDetPluralOnlyNounPhrase(main):
 
 /* a plural noun phrase with a definite article */
 grammar explicitDetPluralNounPhrase(definite):
-    ('die' | 'den' | 'der') indetPluralNounPhrase->np_
+    ('die'->deArt_ | 'den'->deArt_ | 'der'->deArt_)
+    indetPluralNounPhrase->np_
     : DefinitePluralProd
+
+    /* our article tells our case; see deCaseCheck */
+    deCaseHead = true
+    deArtPlural = true
 ;
 
 /* a plural noun phrase with a definite article and a number */
 grammar explicitDetPluralNounPhrase(definiteNumber):
-    ('die' | 'den' | 'der') numberPhrase->quant_ indetPluralNounPhrase->np_
+    ('die'->deArt_ | 'den'->deArt_ | 'der'->deArt_)
+    numberPhrase->quant_ indetPluralNounPhrase->np_
     : ExactQuantifiedPluralProd
+
+    /* our article tells our case; see deCaseCheck */
+    deCaseHead = true
+    deArtPlural = true
 ;
 
 /* a plural noun phrase with a possessive */
@@ -8902,6 +9131,20 @@ VerbRule(GiveToType2)
     askIobjResponseProd = toSingleNoun
 
     isPrepositionalPhrasing = nil
+
+    /* the recipient comes first; see rankByObjectOrder */
+    deRecipientFirst = true
+;
+
+/* the thing first, without a preposition: "gib den Ball der Wache" */
+VerbRule(GiveToType3)
+    ('gib' | 'gebe' | 'überreich' | 'überreiche' | 'ueberreiche')
+    dobjList singleIobj
+    : GiveToAction
+    verbPhrase = 'geben/gibst/gibt (akk was) (dat wem)'
+    askIobjResponseProd = toSingleNoun
+
+    isPrepositionalPhrasing = nil
 ;
 
 VerbRule(GiveToWhom)
@@ -8922,6 +9165,9 @@ VerbRule(ShowTo)
     : ShowToAction
     verbPhrase = 'zeigen/zeigst/zeigt (akk was) (dat wem)'
     askIobjResponseProd = toSingleNoun
+
+    /* only the word order tells the objects apart */
+    isPrepositionalPhrasing = nil
 ;
 
 VerbRule(ShowToType2)
@@ -8932,6 +9178,9 @@ VerbRule(ShowToType2)
     askIobjResponseProd = toSingleNoun
 
     isPrepositionalPhrasing = nil
+
+    /* the recipient comes first; see rankByObjectOrder */
+    deRecipientFirst = true
 ;
 
 VerbRule(ShowToWhom)

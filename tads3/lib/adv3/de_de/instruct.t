@@ -12,7 +12,7 @@
  *   general enough to apply to most games that follow the common IF
  *   conventions. 
  *   
- *   This module defines the English version of the instructions.
+ *   This module defines the German version of the instructions.
  *   
  *   In most cases, each author should customize these general-purpose
  *   instructions at least a little for the specific game.  We provide a
@@ -96,16 +96,16 @@ DefineSystemAction(Instructions)
      */
     allRequiredVerbsDisclosed = nil
 
-    /* 
+    /*
      *   A list of custom verbs.  Each game should set this to a list of
      *   single-quoted strings; each string gives an example of a verb to
      *   display in the list of sample verbs.  Something like this:
-     *   
-     *   customVerbs = ['brush my teeth', 'pick the lock'] 
+     *
+     *   customVerbs = ['PUTZ DIR DIE ZÄHNE', 'KNACK DAS SCHLOSS']
      */
     customVerbs = []
 
-    /* 
+    /*
      *   Verbs relating specifically to character interaction.  This is in
      *   the same format as customVerbs, and has essentially the same
      *   purpose; however, we call these out separately to allow each game
@@ -113,30 +113,31 @@ DefineSystemAction(Instructions)
      *   our default list.  This is desirable for conversation-related
      *   commands in particular because some games will not use the
      *   ASK/TELL conversation system at all and will thus want to remove
-     *   any mention of the standard set of verbs.  
+     *   any mention of the standard set of verbs.
      */
     conversationVerbs =
     [
-        'ASK WIZARD ABOUT WAND',
-        'ASK WIZARD FOR POTION',
-        'TELL WIZARD ABOUT DUSTY TOME',
-        'SHOW SCROLL TO WIZARD',
-        'GIVE WAND TO WIZARD',
-        'YES (or NO)'
+        'FRAG DEN ZAUBERER NACH DEM ZAUBERSTAB',
+        'BITTE DEN ZAUBERER UM DEN TRANK',
+        'ERZÄHL DEM ZAUBERER VON DEM ALTEN BUCH',
+        'ZEIG DEM ZAUBERER DIE SCHRIFTROLLE',
+        'GIB DEM ZAUBERER DEN ZAUBERSTAB',
+        'JA (oder NEIN)'
     ]
 
     /* conversation verb abbreviations */
-    conversationAbbr = "\n\tASK ABOUT (topic) can be abbreviated
-                        to A (topic)
-                        \n\tTELL ABOUT (topic) can be entered as T (topic)"
+    conversationAbbr = "\n\tFRAG NACH (Thema) kann zu F (Thema) abgekürzt
+                        werden
+                        \n\tERZÄHL VON (Thema) kann zu E (Thema) abgekürzt
+                        werden"
 
     /*
      *   Truncation length. If the game's parser allows words to be
      *   abbreviated to some minimum number of letters, this should
-     *   indicate the minimum length.  The English parser uses a truncation
+     *   indicate the minimum length.  The German parser uses a truncation
      *   length of 6 letters by default.
-     *   
-     *   Set this to nil if the game doesn't allow truncation at all.  
+     *
+     *   Set this to nil if the game doesn't allow truncation at all.
      */
     truncationLength = 6
 
@@ -145,166 +146,132 @@ DefineSystemAction(Instructions)
      *   the "cruelty level" of the game, which is a rough estimation of
      *   how likely it is that the player will encounter an unwinnable
      *   position in the game.
-     *   
+     *
      *   Level 0 is "kind," which means that the player character can
      *   never be killed, and it's impossible to make the game unwinnable.
      *   When this setting is used, the instructions will reassure the
      *   player that saving is necessary only to suspend the session.
-     *   
+     *
      *   Level 1 is "standard," which means that the player character can
      *   be killed, and/or that unwinnable positions are possible, but
      *   that there are no especially bad unwinnable situations.  When
      *   this setting is selected, we'll warn the player that they should
      *   save every so often.
-     *   
-     *   (An "especially bad" situation is one in which the game becomes
-     *   unwinnable at some point, but this won't become apparent to the
-     *   player until much later.  For example, suppose the first scene
-     *   takes place in a location that can never be reached again after
-     *   the first scene, and suppose that there's some object you can
-     *   obtain in this scene.  This object will be required in the very
-     *   last scene to win the game; if you don't have the object, you
-     *   can't win.  This is an "especially bad" unwinnable situation: if
-     *   you leave the first scene without getting the necessary object,
-     *   the game is unwinnable from that point forward.  In order to win,
-     *   you have to go back and play almost the whole game over again.
-     *   Saved positions are almost useless in a case like this, since
-     *   most of the saved positions will be after the fatal mistake; no
-     *   matter how often you saved, you'll still have to go back and do
-     *   everything over again from near the beginning.)
-     *   
+     *
      *   Level 2 is "cruel," which means that the game can become
-     *   unwinnable in especially bad ways, as described above.  If this
-     *   level is selected, we'll warn the player more sternly to save
-     *   frequently.
-     *   
+     *   unwinnable in especially bad ways (where the mistake only becomes
+     *   apparent much later).  If this level is selected, we'll warn the
+     *   player more sternly to save frequently.
+     *
      *   We set this to 1 ("standard") by default, because even games that
      *   aren't intentionally designed to be cruel often have subtle
-     *   situations where the game becomes unwinnable, because of things
-     *   like the irreversible loss of an object, or an unrepeatable event
-     *   sequence; it almost always takes extra design work to ensure that
-     *   a game is always winnable.  
+     *   situations where the game becomes unwinnable.
      */
     crueltyLevel = 1
 
     /*
      *   Does this game have any real-time features?  If so, set this to
      *   true.  By default, we'll explain that game time passes only in
-     *   response to command input. 
+     *   response to command input.
      */
     isRealTime = nil
 
     /*
-     *   Conversation system description.  Several different conversation
-     *   systems have come into relatively widespread use, so there isn't
-     *   any single convention that's generic enough that we can assume it
-     *   holds for all games.  In deference to this variability, we
-     *   provide this hook to make it easy to replace the instructions
-     *   pertaining to the conversation system.  If the game uses the
-     *   standard ASK/TELL system, it can leave this list unchanged; if
-     *   the game uses a different system, it can replace this with its
-     *   own instructions.
-     *   
+     *   Conversation system description.  If the game uses the standard
+     *   ASK/TELL system, it can leave this unchanged; if the game uses a
+     *   different system, it can replace this with its own instructions.
+     *
      *   We'll include information on the TALK TO command if there are any
-     *   in-conversation state objects in the game; if not, we'll assume
-     *   there's no need for this command.
-     *   
-     *   We'll mention the TOPICS command if there are any SuggestedTopic
-     *   instances in the game; if not, then the game will never have
-     *   anything to suggest, so the TOPICS command isn't needed.
-     *   
-     *   We'll include information on special topics if there are any
-     *   SpecialTopic objects defined.  
+     *   in-conversation state objects in the game, on the TOPICS command
+     *   if there are any SuggestedTopic instances, and on special topics
+     *   if there are any SpecialTopic objects defined.
      */
     conversationInstructions =
-        "You can talk to other characters by asking or
-        telling them about things in the story.  For example, you might
-        ASK WIZARD ABOUT WAND or TELL GUARD ABOUT ALARM.  You should
-        always use the ASK ABOUT or TELL ABOUT phrasing; the story
-        won&rsquo;t be able to understand other formats, so you don&rsquo;t
-        have to worry about thinking up complicated questions like <q>ask
-        guard how to open the window.</q>
-        In most cases, you&rsquo;ll get the best results by asking
-        about specific objects or other characters you&rsquo;ve encountered
-        in the story, rather than about abstract topics such as
-        MEANING OF LIFE; however, if something in the story leads you
-        to believe you <i>should</i> ask about some particular abstract
-        topic, it can&rsquo;t hurt to try.
+        "Du kannst mit anderen Figuren sprechen, indem du sie nach Dingen
+        in der Geschichte fragst oder ihnen davon erzählst.  Zum Beispiel
+        könntest du FRAG DEN ZAUBERER NACH DEM ZAUBERSTAB oder ERZÄHL DER
+        WACHE VON DEM ALARM eingeben.  Halte dich immer an die Form FRAG
+        NACH oder ERZÄHL VON; andere Formen versteht die Geschichte nicht.
+        Du musst dir also keine komplizierten Fragen ausdenken wie
+        <q>frag die Wache, wie man das Fenster öffnet</q>.
+        Meistens erfährst du am meisten, wenn du nach bestimmten
+        Gegenständen oder Figuren fragst, denen du in der Geschichte
+        begegnet bist, und nicht nach abstrakten Themen wie dem SINN DES
+        LEBENS.  Wenn dich aber etwas in der Geschichte auf die Idee
+        bringt, nach einem bestimmten abstrakten Thema zu fragen, schadet
+        ein Versuch nicht.
 
-        \bIf you&rsquo;re asking or telling the same person about several
-        topics in succession, you can save some typing by abbreviating
-        ASK ABOUT to A, and TELL ABOUT to T.  For example, once you&rsquo;re
-        talking to the wizard, you can abbreviate ASK WIZARD ABOUT AMULET
-        to simply A AMULET.  This addresses the question to the same
-        character as in the last ASK or TELL.
+        \bWenn du dieselbe Person nacheinander nach mehreren Dingen fragst
+        oder ihr von mehreren Dingen erzählst, kannst du dir Tipparbeit
+        sparen: FRAG NACH lässt sich zu F abkürzen und ERZÄHL VON zu E.
+        Sobald du zum Beispiel mit dem Zauberer sprichst, kannst du statt
+        FRAG DEN ZAUBERER NACH DEM AMULETT einfach F AMULETT eingeben.  Die
+        Frage geht dann an dieselbe Figur wie beim letzten FRAG oder ERZÄHL.
 
         <<firstObj(InConversationState, ObjInstances) != nil ?
-          "\bTo greet another character, type TALK TO (Person).  This
-          tries to get the other character&rsquo;s attention and start a
-          conversation.  TALK TO is always optional, since you can start
-          in with ASK or TELL directly if you prefer." : "">>
+          "\bUm eine andere Figur anzusprechen, gib REDE MIT (Person) ein.
+          Damit versuchst du, die Aufmerksamkeit der Figur zu gewinnen und
+          ein Gespräch zu beginnen.  REDE MIT ist nie nötig, denn du kannst
+          auch gleich mit FRAG oder ERZÄHL beginnen." : "">>
 
         <<firstObj(SpecialTopic, ObjInstances) != nil ?
-          "\bThe story might occasionally suggest some special conversation
-          commands, like this:
+          "\bAb und zu schlägt dir die Geschichte besondere Antworten im
+          Gespräch vor, etwa so:
 
-          \b\t(You could apologize, or explain about the aliens.)
+          \b\t(Du könntest dich entschuldigen oder die Sache mit den
+          Außerirdischen erklären.)
 
-          \bIf you like, you can use one of the suggestions just by
-          typing in the special phrasing shown.  You can usually
-          abbreviate these to the first few words when they&rsquo;re long.
+          \bWenn du möchtest, kannst du einen dieser Vorschläge nutzen,
+          indem du ihn genau so eingibst.  Lange Vorschläge kannst du meist
+          auf die ersten paar Wörter abkürzen.
 
-          \b\t&gt;APOLOGIZE
-          \n\t&gt;EXPLAIN ABOUT ALIENS
+          \b\t&gt;ENTSCHULDIGE DICH
+          \n\t&gt;ERKLÄRE DIE SACHE MIT DEN AUSSERIRDISCHEN
 
-          \bSpecial suggestions like this only work right at the moment
-          they&rsquo;re offered, so you don&rsquo;t have to worry about
-          memorizing them, or trying them at other random times in the story.
-          They&rsquo;re not new commands for you to learn; they&rsquo;re just
-          extra options you have at specific times, and the story will always
-          let you know when they&rsquo;re available.  When the story offers
-          suggestions like this, they don&rsquo;t limit what you can do; you
-          can still type any ordinary command instead of one of the
-          suggestions." : "">>
+          \bSolche Vorschläge gelten nur in dem Moment, in dem sie
+          angeboten werden.  Du musst sie dir also nicht merken oder zu
+          anderen Zeiten ausprobieren.  Es sind keine neuen Befehle, die du
+          lernen musst, sondern nur zusätzliche Möglichkeiten in einer
+          bestimmten Lage, und die Geschichte sagt dir immer, wann es sie
+          gibt.  Sie schränken dich auch nicht ein: Du kannst statt eines
+          Vorschlags jederzeit einen ganz normalen Befehl eingeben." : "">>
 
         <<firstObj(SuggestedTopic, ObjInstances) != nil ?
-          "\bIf you&rsquo;re not sure what to discuss, you can type TOPICS any
-          time you&rsquo;re talking to someone.  This will show you a list of
-          things that your character might be interested in discussing
-          with the other person.  The TOPICS command usually won&rsquo;t list
-          everything that you can discuss, so feel free to explore other
-          topics even if they&rsquo;re not listed." : "">>
+          "\bWenn du nicht weißt, worüber du reden sollst, kannst du während
+          eines Gesprächs jederzeit THEMEN eingeben.  Dann siehst du eine
+          Liste der Dinge, über die deine Figur mit der anderen Person
+          sprechen möchte.  THEMEN zeigt meistens nicht alles, worüber man
+          reden kann; probier also ruhig auch andere Themen aus." : "">>
 
-        \bYou can also interact with other characters using physical
-        objects.  For example, you might be able to give something to
-        another character, as in GIVE MONEY TO CLERK, or show an object
-        to someone, as in SHOW IDOL TO PROFESSOR.  You might also be
-        able to fight other characters, as in ATTACK TROLL WITH
-        SWORD or THROW AXE AT DWARF.
+        \bDu kannst mit anderen Figuren auch über Gegenstände umgehen.
+        Vielleicht kannst du jemandem etwas geben, etwa mit GIB DEM
+        VERKÄUFER DAS GELD, oder jemandem etwas zeigen, etwa mit ZEIG DER
+        PROFESSORIN DIE STATUE.  Manchmal kannst du auch mit anderen
+        Figuren kämpfen, etwa mit GREIF DEN TROLL MIT DEM SCHWERT AN oder
+        WIRF DIE AXT NACH DEM ZWERG.
 
-        \bIn some cases, you can tell a character to do
-        something for you.  You do this by typing the character&rsquo;s name,
-        then a comma, then the command you want the character to perform,
-        using the same wording you&rsquo;d use for a command to your own
-        character.  For example:
+        \bIn manchen Fällen kannst du einer Figur sagen, dass sie etwas für
+        dich tun soll.  Dazu gibst du den Namen der Figur ein, dann ein
+        Komma und dann den Befehl, den die Figur ausführen soll, in
+        denselben Worten wie bei einem Befehl an deine eigene Figur.  Zum
+        Beispiel:
 
-        \b\t&gt;ROBOT, GO NORTH
+        \b\t&gt;ROBOTER, GEH NACH NORDEN
 
-        \bKeep in mind, though, that there&rsquo;s no guarantee that other
-        characters will always obey your orders.  Most characters have
-        minds of their own and won&rsquo;t automatically do whatever you
-        ask. "
+        \bDenk aber daran, dass andere Figuren deine Befehle nicht immer
+        befolgen.  Die meisten Figuren haben ihren eigenen Kopf und tun
+        nicht einfach alles, worum du sie bittest. "
 
     /* execute the command */
     execSystemAction()
     {
         local origElapsedTime;
 
-        /* 
+        /*
          *   note the elapsed game time on the real-time clock before we
          *   start, so that we can reset the game time when we're done; we
          *   don't want the instructions display to consume any real game
-         *   time 
+         *   time
          */
         origElapsedTime = realTimeManager.getElapsedTime();
 
@@ -325,14 +292,14 @@ DefineSystemAction(Instructions)
         topInstructionsMenu.display();
 
         /* show an acknowledgment */
-        "Done. ";
+        "Fertig. ";
     }
-    
+
 #else /* INSTRUCTIONS_MENU */
 
     /*
      *   Show the instructions as a standard text display.  Give the user
-     *   the option of turning on a SCRIPT file to capture the text.  
+     *   the option of turning on a SCRIPT file to capture the text.
      */
     showInstructions()
     {
@@ -340,35 +307,41 @@ DefineSystemAction(Instructions)
 
         /* presume we won't start a new script file */
         startedScript = nil;
-        
+
         /* show the introductory message */
-        "The story is about to show a full set of instructions,
-        designed especially for people who aren&rsquo;t already familiar
-        with interactive fiction.  The instructions are lengthy";
+        "Es folgt jetzt eine vollständige Anleitung, die vor allem für
+        Leute gedacht ist, die noch keine Textadventures kennen.  Die
+        Anleitung ist lang";
 
         /*
          *   Check to see if we're already scripting.  If we aren't, offer
-         *   to save the instructions to a file. 
+         *   to save the instructions to a file.
          */
         if (scriptStatus.scriptFile == nil)
         {
             local str;
-            
-            /* 
+
+            /*
              *   they're not already logging; ask if they'd like to start
-             *   doing so 
+             *   doing so
              */
-            ", so you might want to capture them to a file (so that
-            you can print them out, for example).  Would you like to
-            proceed?
-            \n(<<aHref('yes', 'Y')>> is affirmative, or type
-            <<aHref('script', 'SCRIPT')>> to capture to a file) &gt; ";
+            ". Vielleicht möchtest du sie deshalb in einer Datei
+            mitschreiben (um sie zum Beispiel auszudrucken).  Möchtest du
+            fortfahren?
+            \n(<<aHref('ja', 'J')>> heißt ja, oder gib
+            <<aHref('mitschrift', 'MITSCHRIFT')>> ein, um sie in eine Datei
+            zu schreiben) &gt; ";
 
             /* ask for input */
             str = inputManager.getInputLine(nil, nil);
 
-            /* if they want to capture them to a file, set up scripting */
-            if (rexMatch('<nocase><space>*s(c(r(i(pt?)?)?)?)?<space>*', str)
+            /*
+             *   If they want to capture them to a file, set up scripting.
+             *   Accept any abbreviation of MITSCHRIFT, and SCRIPT for
+             *   players used to English games.
+             */
+            if (rexMatch('<nocase><space>*(m(i(t(s(c(h(r(i(f(t)?)?)?)?)?)?)?)?)?'
+                         + '|s(c(r(i(pt?)?)?)?)?)<space>*', str)
                 == str.length())
             {
                 /* try setting up a scripting file */
@@ -377,29 +350,29 @@ DefineSystemAction(Instructions)
                 /* if that failed, don't proceed */
                 if (scriptStatus.scriptFile == nil)
                     return;
-                
+
                 /* note that we've started a script file */
                 startedScript = true;
             }
-            else if (rexMatch('<nocase><space>*y.*', str) != str.length())
+            else if (rexMatch('<nocase><space>*[jy].*', str) != str.length())
             {
-                "Canceled. ";
+                "Abgebrochen. ";
                 return;
             }
         }
         else
         {
-            /* 
+            /*
              *   they're already logging; just confirm that they want to
-             *   see the instructions 
+             *   see the instructions
              */
-            "; would you like to proceed?
-            \n(Y is affirmative) &gt; ";
+            ". Möchtest du fortfahren?
+            \n(J heißt ja) &gt; ";
 
             /* stop if they don't want to proceed */
             if (!yesOrNo())
             {
-                "Canceled. ";
+                "Abgebrochen. ";
                 return;
             }
         }
@@ -431,80 +404,80 @@ DefineSystemAction(Instructions)
     /* Entering Commands chapter */
     showCommandsChapter()
     {
-        "\b<b>Entering Commands</b>\b
-        You&rsquo;ve probably already noticed that you interact with the story
-        by typing a command whenever you see the <q>prompt,</q> which
-        usually looks like this:
+        "\b<b>Befehle eingeben</b>\b
+        Du hast sicher schon bemerkt, dass du mit der Geschichte umgehst,
+        indem du einen Befehl eingibst, sobald die <q>Eingabeaufforderung</q>
+        erscheint.  Sie sieht meistens so aus:
         \b";
 
         gLibMessages.mainCommandPrompt(rmcCommand);
 
-        "\bKnowing this much, you&rsquo;re probably thinking one of two things:
-        <q>Great, I can type absolutely anything I want, in plain English,
-        and the story will do my bidding,</q> or <q>Great, now I have to
-        figure out yet another heinously complex command language for
-        a computer program; I think I&rsquo;ll go play Minesweeper.</q>
-        Well, neither extreme is quite true.
+        "\bJetzt denkst du vermutlich eines von zwei Dingen: <q>Prima, ich
+        kann einfach alles eingeben, was ich will, in ganz normalem
+        Deutsch, und die Geschichte tut, was ich sage</q>, oder <q>Prima,
+        jetzt muss ich auch noch eine furchtbar komplizierte Befehlssprache
+        für ein Computerprogramm lernen; da spiele ich lieber Minesweeper.</q>
+        Nun, keins von beiden stimmt so ganz.
 
-        \bIn actual play, you&rsquo;ll only need a fairly small set of
-        commands, and the commands are mostly in ordinary English, so
-        there&rsquo;s not very much you&rsquo;ll have to learn or remember.
-        Even though that command prompt can look intimidating, don&rsquo;t
-        let it scare you off &mdash; there are just a few simple things you
-        have to know.
+        \bBeim Spielen brauchst du nur recht wenige Befehle, und die sind
+        größtenteils normales Deutsch.  Du musst also nicht viel lernen
+        oder dir merken.  Auch wenn die Eingabeaufforderung einschüchternd
+        aussieht, lass dich davon nicht abschrecken &mdash; du musst nur ein
+        paar einfache Dinge wissen.
 
-        \bFirst, you&rsquo;ll almost never have to refer to anything that
-        isn&rsquo;t directly mentioned in the story; this is a story, after
-        all, not a guessing game where you have to think of everything that
-        goes together with some random object.  For example, if
-        you&rsquo;re wearing a jacket, you might assume that the jacket has
-        pockets, or buttons, or a zipper &mdash; but if the story never
-        mentions those things, you shouldn&rsquo;t have to worry about them.
+        \bErstens musst du dich fast nie auf etwas beziehen, das in der
+        Geschichte nicht ausdrücklich erwähnt wird.  Es ist schließlich
+        eine Geschichte und kein Ratespiel, bei dem du dir alles ausdenken
+        musst, was zu einem beliebigen Gegenstand gehören könnte.  Wenn du
+        zum Beispiel eine Jacke trägst, könntest du annehmen, dass sie
+        Taschen, Knöpfe oder einen Reißverschluss hat &mdash; aber wenn die
+        Geschichte nie davon spricht, musst du dich nicht darum kümmern.
 
-        \bSecond, you won&rsquo;t have to think of every conceivable action
-        you could perform.  The point of the game isn&rsquo;t to make you
-        guess at verbs.  Instead, you&rsquo;ll only have to use a relatively
-        small number of simple, ordinary actions.  To give you an idea
-        of what we mean, here are some of the commands you can use:";
-        
+        \bZweitens musst du dir nicht jede denkbare Handlung ausdenken.
+        Es geht in dem Spiel nicht darum, Verben zu erraten.  Du brauchst
+        nur eine recht kleine Zahl einfacher, alltäglicher Handlungen.
+        Damit du eine Vorstellung davon bekommst, hier ein paar der Befehle,
+        die du verwenden kannst:";
+
         "\b
-        \n\t LOOK AROUND
-        \n\t INVENTORY
-        \n\t GO NORTH (or EAST, SOUTHWEST, and so on, or UP, DOWN, IN, OUT)
-        \n\t WAIT
-        \n\t TAKE THE BOX
-        \n\t DROP THE DISK
-        \n\t LOOK AT THE DISK
-        \n\t READ THE BOOK
-        \n\t OPEN BOX
-        \n\t CLOSE BOX
-        \n\t LOOK IN THE BOX
-        \n\t LOOK THROUGH WINDOW
-        \n\t PUT FLOPPY DISK INTO BOX
-        \n\t PUT BOX ON TABLE
-        \n\t WEAR THE CONICAL HAT
-        \n\t TAKE OFF HAT
-        \n\t TURN ON LANTERN
-        \n\t LIGHT MATCH
-        \n\t LIGHT CANDLE WITH MATCH
-        \n\t PUSH BUTTON
-        \n\t PULL LEVER
-        \n\t TURN KNOB
-        \n\t TURN DIAL TO 11
-        \n\t EAT COOKIE
-        \n\t DRINK MILK
-        \n\t THROW PIE AT CLOWN
-        \n\t ATTACK TROLL WITH SWORD
-        \n\t UNLOCK DOOR WITH KEY
-        \n\t LOCK DOOR WITH KEY
-        \n\t CLIMB THE LADDER
-        \n\t GET IN THE CAR
-        \n\t SIT ON THE CHAIR
-        \n\t STAND ON THE TABLE
-        \n\t STAND IN FLOWER BED
-        \n\t LIE ON THE BED
-        \n\t TYPE HELLO ON COMPUTER
-        \n\t LOOK UP BOB IN PHONE BOOK";
+        \n\t SCHAU DICH UM
+        \n\t INVENTAR
+        \n\t GEH NACH NORDEN (oder OSTEN, SÜDWESTEN und so weiter, oder
+            HOCH, RUNTER, REIN, RAUS)
+        \n\t WARTE
+        \n\t NIMM DIE KISTE
+        \n\t LASS DIE DISKETTE FALLEN
+        \n\t UNTERSUCHE DIE DISKETTE
+        \n\t LIES DAS BUCH
+        \n\t ÖFFNE DIE KISTE
+        \n\t SCHLIESS DIE KISTE
+        \n\t SCHAU IN DIE KISTE
+        \n\t SCHAU DURCH DAS FENSTER
+        \n\t LEG DIE DISKETTE IN DIE KISTE
+        \n\t STELL DIE KISTE AUF DEN TISCH
+        \n\t ZIEH DEN SPITZEN HUT AN
+        \n\t ZIEH DEN HUT AUS
+        \n\t SCHALTE DIE LATERNE EIN
+        \n\t ZÜND DAS STREICHHOLZ AN
+        \n\t ZÜND DIE KERZE MIT DEM STREICHHOLZ AN
+        \n\t DRÜCK DEN KNOPF
+        \n\t ZIEH AM HEBEL
+        \n\t DREH DEN KNAUF
+        \n\t STELL DEN REGLER AUF 11
+        \n\t ISS DEN KEKS
+        \n\t TRINK DIE MILCH
+        \n\t WIRF DIE TORTE NACH DEM CLOWN
+        \n\t GREIF DEN TROLL MIT DEM SCHWERT AN
+        \n\t SCHLIESS DIE TÜR MIT DEM SCHLÜSSEL AUF
+        \n\t SCHLIESS DIE TÜR MIT DEM SCHLÜSSEL AB
+        \n\t KLETTER AUF DIE LEITER
+        \n\t STEIG IN DAS AUTO
+        \n\t SETZ DICH AUF DEN STUHL
+        \n\t STELL DICH AUF DEN TISCH
+        \n\t STELL DICH IN DAS BLUMENBEET
+        \n\t LEG DICH AUF DAS BETT
+        \n\t TIPPE HALLO AM COMPUTER
+        \n\t SCHLAG BOB IM TELEFONBUCH NACH";
 
         /* show the conversation-related verbs */
         foreach (local cur in conversationVerbs)
@@ -514,153 +487,149 @@ DefineSystemAction(Instructions)
         foreach (local cur in customVerbs)
             "\n\t <<cur>>";
 
-        /* 
+        /*
          *   if the list is exhaustive, say so; otherwise, mention that
-         *   there might be some other verbs to find 
+         *   there might be some other verbs to find
          */
         if (allRequiredVerbsDisclosed)
-            "\bThat&rsquo;s it &mdash; every verb and every command phrasing
-            you need to complete the story is shown above.
-            If you ever get stuck and feel like the story is expecting
-            you to think of something completely out of the blue, remember
-            this: whatever it is you have to do, you can do it with one
-            or more of the commands shown above. 
-            Don&rsquo;t ever worry that you have to start trying lots of
-            random commands to hit upon the magic phrasing, because
-            everything you need is shown plainly above. ";
+            "\bDas ist alles &mdash; jedes Verb und jede Befehlsform, die du
+            brauchst, um die Geschichte zu beenden, steht oben.  Wenn du
+            einmal feststeckst und das Gefühl hast, die Geschichte erwarte
+            etwas völlig Unerwartetes von dir, denk daran: Was immer du tun
+            musst, du kannst es mit einem oder mehreren der Befehle oben
+            tun.  Du musst also nie wahllos Befehle ausprobieren, um das
+            Zauberwort zu finden, denn alles, was du brauchst, steht oben. ";
         else
-            "\bMost of the verbs you&rsquo;ll need to complete the story are
-            shown above; there might be a few additional commands you&rsquo;ll
-            need from time to time as well, but they&rsquo;ll follow the same
-            simple format as the commands above.";
+            "\bDie meisten Verben, die du für die Geschichte brauchst, stehen
+            oben.  Ab und zu brauchst du vielleicht noch ein paar weitere
+            Befehle, aber die haben dieselbe einfache Form wie die Befehle
+            oben.";
 
-        "\bA few of these commands deserve some more explanation.
-        LOOK AROUND (which you abbreviate to LOOK, or even just L)
-        shows the description of the current location.  You can use
-        this if you want to refresh your memory of your character&rsquo;s
-        surroundings.  INVENTORY (or just I) shows a list of everything
-        your character is carrying. WAIT (or Z) just lets a little
-        time pass in the story.";
+        "\bEin paar dieser Befehle verdienen eine Erklärung.  SCHAU DICH UM
+        (abgekürzt SCHAU oder einfach L) zeigt die Beschreibung des Ortes,
+        an dem du gerade bist.  Das hilft, wenn du dich erinnern willst,
+        wie es um deine Figur herum aussieht.  INVENTAR (oder einfach I)
+        zeigt alles, was deine Figur bei sich trägt.  WARTE (oder Z) lässt
+        in der Geschichte einfach etwas Zeit vergehen.";
     }
 
     /* Abbreviations chapter */
     showAbbrevChapter()
     {
-        "\b<b>Abbreviations</b>
-        \bYou&rsquo;ll probably use a few commands quite a lot, so to save
-        typing, you can abbreviate some of the most frequently-used
-        commands:
+        "\b<b>Abkürzungen</b>
+        \bEinige Befehle wirst du sehr oft brauchen.  Damit du weniger
+        tippen musst, kannst du die häufigsten abkürzen:
 
         \b
-        \n\t LOOK AROUND can be shortened to LOOK, or merely L
-        \n\t INVENTORY can be simply I
-        \n\t GO NORTH can be written NORTH, or even just N (likewise E, W, S,
-            NE, SE, NW, SW, U for UP and D for DOWN)
-        \n\t LOOK AT THE DISK can be entered as EXAMINE DISK or simply X DISK
-        \n\t WAIT can be shortened to Z
+        \n\t SCHAU DICH UM kann zu SCHAU oder einfach L abgekürzt werden
+        \n\t INVENTAR kann einfach I sein
+        \n\t GEH NACH NORDEN kann man als NORDEN oder sogar nur N schreiben
+            (ebenso O, W, S, NO, SO, NW, SW, H für HOCH und R für RUNTER)
+        \n\t UNTERSUCHE DIE DISKETTE kann man als X DISKETTE oder U DISKETTE
+            eingeben
+        \n\t WARTE kann zu Z abgekürzt werden
         <<conversationAbbr>>
 
-        \b<b>A Few More Command Details</b>
-        \bWhen you&rsquo;re entering commands, you can use capital or small
-        letters in any mixture.  You can use words such as THE and A
-        when they&rsquo;re appropriate, but you can omit them if you
-        prefer. ";
+        \b<b>Noch ein paar Einzelheiten zu Befehlen</b>
+        \bBei der Eingabe kannst du Groß- und Kleinbuchstaben beliebig
+        mischen.  Artikel wie DER, DIE, DAS oder EIN kannst du verwenden,
+        wenn sie passen, du kannst sie aber auch weglassen.  Statt Ä, Ö, Ü
+        und ß kannst du auch AE, OE, UE und SS schreiben, zum Beispiel
+        OEFFNE DIE TUER.  Die Verben kannst du in der Befehlsform eingeben
+        (NIMM DEN BALL) oder in der Grundform (DEN BALL NEHMEN). ";
 
         if (truncationLength != nil)
         {
-            "You can abbreviate any word to its first <<
-            spellInt(truncationLength)>> letters, but if you choose not
-            to abbreviate, the story will pay attention to
-            everything you actually type; this means, for example, that you
-            can abbreviate SUPERCALIFRAGILISTICEXPIALIDOCIOUS to <<
-            'SUPERCALIFRAGILISTICEXPIALIDOCIOUS'.substr(1, truncationLength)
-            >> or <<
-            'SUPERCALIFRAGILISTICEXPIALIDOCIOUS'.substr(1, truncationLength+2)
-            >>, but not to <<
-            'SUPERCALIFRAGILISTICEXPIALIDOCIOUS'.substr(1, truncationLength)
-            >>SDF. ";
+            "Du kannst jedes Wort auf seine ersten <<
+            spellInt(truncationLength)>> Buchstaben abkürzen.  Wenn du
+            nicht abkürzt, achtet die Geschichte aber auf alles, was du
+            wirklich eingibst.  Das heißt zum Beispiel, dass du
+            DONAUDAMPFSCHIFFAHRTSGESELLSCHAFT zu <<
+            'DONAUDAMPFSCHIFFAHRTSGESELLSCHAFT'.substr(1, truncationLength)
+            >> oder <<
+            'DONAUDAMPFSCHIFFAHRTSGESELLSCHAFT'.substr(1, truncationLength+2)
+            >> abkürzen kannst, aber nicht zu <<
+            'DONAUDAMPFSCHIFFAHRTSGESELLSCHAFT'.substr(1, truncationLength)
+            >>XYZ. ";
         }
     }
 
     /* Travel chapter */
     showTravelChapter()
     {
-        "\b<b>Travel</b>
-        \bAt any given time in the story, your character is in a
-        <q>location.</q>  The story describes the location when your
-        character first enters, and again any time you type LOOK.
-        Each location usually has a short name that&rsquo;s displayed just
-        before its full description; the name is useful when drawing a map,
-        and the short name can help jog your memory as you&rsquo;re finding
-        your way around.
+        "\b<b>Sich bewegen</b>
+        \bDeine Figur befindet sich in der Geschichte immer an einem
+        <q>Ort</q>.  Die Geschichte beschreibt den Ort, wenn deine Figur
+        ihn zum ersten Mal betritt, und jedes Mal, wenn du SCHAU eingibst.
+        Jeder Ort hat meistens einen kurzen Namen, der vor seiner
+        Beschreibung steht.  Der Name hilft beim Zeichnen einer Karte und
+        dabei, dich zurechtzufinden.
 
-        \bEach location is a separate room, or a large outdoor area,
-        or the like.  (Sometimes a single physical room is so large that
-        it comprises several locations in the game, but that&rsquo;s fairly
-        rare.)  For the most part, going to a location is as specific
-        as you have to get about travel; once your character is in a
-        location, the character can usually see and reach everything
-        within the location, so you don&rsquo;t have to worry about where
-        exactly your character is standing within the room.  Once in
-        a while, you might find that something is out of reach, perhaps
-        because it&rsquo;s on a high shelf or on the other side of a moat; in
-        these cases, it&rsquo;s sometimes useful to be more specific about
-        your character&rsquo;s location, such as by standing on something
-        (STAND ON TABLE, for example).
+        \bJeder Ort ist ein eigener Raum, ein großes Gelände im Freien
+        oder etwas Ähnliches.  (Manchmal ist ein einzelner Raum so groß,
+        dass er im Spiel mehrere Orte umfasst, aber das ist recht selten.)
+        Meistens reicht es, an einen Ort zu gehen; genauer musst du dich
+        nicht bewegen.  Ist deine Figur an einem Ort, kann sie dort
+        normalerweise alles sehen und erreichen, du musst dich also nicht
+        darum kümmern, wo genau im Raum sie steht.  Ab und zu ist etwas
+        außer Reichweite, etwa weil es auf einem hohen Regal liegt oder
+        auf der anderen Seite eines Grabens.  Dann hilft es manchmal, genauer
+        anzugeben, wo deine Figur ist, zum Beispiel indem sie sich auf etwas
+        stellt (etwa mit STELL DICH AUF DEN TISCH).
 
-        \bTraveling from one location to another is usually done using
-        a direction command: GO NORTH, GO NORTHEAST, GO UP, and so on.
-        (You can abbreviate the cardinal and vertical directions to one
-        letter each &mdash; N, S, E, W, U, D &mdash; and the diagonal
-        directions to two: NE, NW, SE, SW.)  The story should always
-        tell you the directions that you can go when it describes a
-        location, so you should never have to try all the unmentioned
-        directions to see if they go anywhere.
+        \bVon einem Ort zum anderen kommst du meistens mit einem
+        Richtungsbefehl: GEH NACH NORDEN, GEH NACH NORDOSTEN, GEH HOCH und
+        so weiter.  (Die Himmelsrichtungen sowie hoch und runter kannst du
+        auf je einen Buchstaben abkürzen &mdash; N, S, O, W, H, R &mdash;
+        und die Zwischenrichtungen auf zwei: NO, NW, SO, SW.)  Die
+        Geschichte sollte dir immer sagen, in welche Richtungen du gehen
+        kannst, wenn sie einen Ort beschreibt.  Du musst also nie alle
+        übrigen Richtungen ausprobieren, um zu sehen, ob sie irgendwohin
+        führen.
 
-        \bIn most cases, backtracking (by reversing the direction you
-        took from one location to another) will take you back to where you
-        started, although some passages might have turns.
+        \bMeistens bringt dich der umgekehrte Weg (also die Gegenrichtung
+        von der, aus der du gekommen bist) wieder dorthin zurück, wo du
+        losgegangen bist, auch wenn manche Gänge Biegungen haben.
 
-        \bMost of the time, when the story describes a door or passageway,
-        you won&rsquo;t need to open the door to go through the passage, as
-        the story will do this for you.  Only when the story specifically
-        states that a door is blocking your way will you usually have to
-        deal with the door explicitly.";
+        \bWenn die Geschichte eine Tür oder einen Durchgang beschreibt,
+        musst du die Tür meistens nicht erst öffnen, um hindurchzugehen;
+        das erledigt die Geschichte für dich.  Nur wenn die Geschichte
+        ausdrücklich sagt, dass dir eine Tür den Weg versperrt, musst du
+        dich in der Regel selbst um die Tür kümmern.";
     }
 
     /* Objects chapter */
     showObjectsChapter()
     {
-        "\b<b>Manipulating Objects</b>
-        \bYou might find objects in the story that your character can
-        carry or otherwise manipulate.  If you want to carry something,
-        type TAKE and the object&rsquo;s name: TAKE BOOK.  If you want to
-        drop something your character is carrying, DROP it.
+        "\b<b>Mit Gegenständen umgehen</b>
+        \bIn der Geschichte findest du vielleicht Gegenstände, die deine
+        Figur tragen oder anders benutzen kann.  Wenn du etwas mitnehmen
+        willst, gib NIMM und den Namen des Gegenstands ein: NIMM BUCH.
+        Wenn du etwas ablegen willst, das deine Figur trägt, lass es mit
+        LASS BUCH FALLEN fallen.
 
-        \bYou usually won&rsquo;t have to be very specific about exactly
-        how your character is supposed to carry or hold something, so you
-        shouldn&rsquo;t have to worry about which hand is holding which item
-        or anything like that.  It might sometimes be useful to put one
-        object inside or on top of another, though; for example, PUT BOOK
-        IN SHOPPING BAG or PUT VASE ON TABLE.  If your character&rsquo;s
-        hands get full, it might help to put some items being carried
-        into a container, much as in real life you can carry more stuff
-        if it&rsquo;s in a bag or a box.
+        \bMeistens musst du nicht genau angeben, wie deine Figur etwas
+        trägt oder hält; du musst dir also keine Gedanken machen, welche
+        Hand was hält.  Manchmal ist es aber nützlich, einen Gegenstand in
+        oder auf einen anderen zu legen, zum Beispiel mit LEG DAS BUCH IN
+        DIE EINKAUFSTASCHE oder STELL DIE VASE AUF DEN TISCH.  Wenn deine
+        Figur die Hände voll hat, kann es helfen, ein paar Dinge in einen
+        Behälter zu packen &mdash; so wie du auch im echten Leben mehr
+        tragen kannst, wenn es in einer Tasche oder Kiste ist.
 
-        \bYou can often get a lot of extra information (and sometimes 
-        vital clues) by examining objects, which you can do with the LOOK
-        AT command (or, equivalently, EXAMINE, which you can abbreviate
-        to simply X, as in X PAINTING).  Most experienced players get
-        in the habit of examining everything in a new location right
-        away. ";
+        \bOft erfährst du viel mehr (und manchmal entscheidende Hinweise),
+        wenn du Gegenstände untersuchst.  Das geht mit UNTERSUCHE, abgekürzt
+        X oder U, wie in X GEMÄLDE.  Die meisten erfahrenen Spieler
+        gewöhnen sich an, an einem neuen Ort gleich alles zu untersuchen. ";
     }
 
     /* show the Conversation chapter */
     showConversationChapter()
     {
-        "\b<b>Interacting with Other Characters</b>
-        \bYour character may encounter other people or creatures in the
-        story.  You can sometimes interact with these characters.\b";
+        "\b<b>Mit anderen Figuren umgehen</b>
+        \bDeine Figur trifft in der Geschichte vielleicht auf andere
+        Menschen oder Wesen.  Manchmal kannst du mit diesen Figuren etwas
+        anfangen.\b";
 
         /* show the customizable conversation instructions */
         conversationInstructions;
@@ -669,320 +638,302 @@ DefineSystemAction(Instructions)
     /* Time chapter */
     showTimeChapter()
     {
-        "\b<b>Time</b>";
+        "\b<b>Zeit</b>";
 
         if (isRealTime)
         {
-            "\bTime passes in the story in response to the commands
-            you type.  In addition, some parts of the story
-            might unfold in <q>real time,</q> which means that things
-            can happen even while you&rsquo;re thinking about your next move.
+            "\bIn der Geschichte vergeht Zeit, wenn du Befehle eingibst.
+            Außerdem laufen manche Teile der Geschichte vielleicht in
+            <q>Echtzeit</q> ab.  Das heißt, dass auch etwas passieren kann,
+            während du noch über deinen nächsten Zug nachdenkst.
 
-            \bIf you want to stop the clock while you&rsquo;re away from your
-            computer for a moment (or you just need some time to think),
-            you can type PAUSE.";
+            \bWenn du die Uhr anhalten willst, weil du kurz weg musst
+            (oder einfach Zeit zum Nachdenken brauchst), gib PAUSE ein.";
         }
         else
         {
-            "\bTime passes in the story only in response to commands
-            you type.  This means that nothing happens while the story
-            is waiting for you to type something.  Each command takes
-            about the same amount of time in the story.  If you
-            specifically want to let some extra time pass within the
-            story, because you think something is about to happen,
-            you can type WAIT (or just Z). ";
+            "\bIn der Geschichte vergeht Zeit nur, wenn du Befehle eingibst.
+            Solange die Geschichte auf deine Eingabe wartet, passiert also
+            nichts.  Jeder Befehl dauert in der Geschichte ungefähr gleich
+            lang.  Wenn du ausdrücklich etwas Zeit vergehen lassen willst,
+            weil du glaubst, dass gleich etwas passiert, gib WARTE (oder
+            einfach Z) ein. ";
         }
     }
 
     /* Saving, Restoring, and Undo chapter */
     showSaveRestoreChapter()
     {
-        "\b<b>Saving and Restoring</b>
-        \bYou can save a snapshot of your current position in the story
-        at any time, so that you can later restore the story to the
-        same position.  The snapshot will be saved to a file on your
-        computer&rsquo;s disk, and you can save as many different snapshots
-        as you&rsquo;d like (to the extent you have space on your disk,
-        anyway).\b";
+        "\b<b>Speichern und Laden</b>
+        \bDu kannst jederzeit einen Spielstand speichern, um später genau
+        an diese Stelle der Geschichte zurückzukehren.  Der Spielstand wird
+        in einer Datei auf deinem Computer gespeichert, und du kannst so
+        viele verschiedene Spielstände speichern, wie du möchtest (soweit
+        der Platz reicht).\b";
 
         switch (crueltyLevel)
         {
         case 0:
-            "In this story, your character will never be killed, and
-            you&rsquo;ll never find yourself in a situation where
-            it&rsquo;s impossible to complete the story.  Whatever happens
-            to your character, you&rsquo;ll always be able to find a way
-            to complete the story. So, unlike in many text games, you
-            don&rsquo;t have to worry about saving positions to protect
-            yourself against getting stuck in impossible situations.  Of
-            course, you can still save as often as you&rsquo;d like, to
-            suspend your session and return to it later, or to save
-            positions that you think you might want to revisit.";
+            "In dieser Geschichte stirbt deine Figur nie, und du gerätst
+            nie in eine Lage, in der du die Geschichte nicht mehr beenden
+            kannst.  Was auch immer deiner Figur passiert, du findest immer
+            einen Weg zum Ende.  Anders als in vielen Textspielen musst du
+            also nicht speichern, um dich vor ausweglosen Lagen zu schützen.
+            Natürlich kannst du trotzdem so oft speichern, wie du willst,
+            um das Spiel zu unterbrechen und später weiterzuspielen, oder um
+            Stellen festzuhalten, zu denen du vielleicht zurückwillst.";
             break;
 
         case 1:
         case 2:
-            "It might be possible for your character to be killed in
-            the story, or for you to find your character in an impossible
-            situation where you won&rsquo;t be able to complete the story.
-            So, you should be sure to save your position
-            <<crueltyLevel == 1 ? 'from time to time' : 'frequently'>>
-            so that you won&rsquo;t have to go back too far if this should
-            happen. ";
+            "Es kann sein, dass deine Figur in der Geschichte stirbt oder in
+            eine ausweglose Lage gerät, in der du die Geschichte nicht mehr
+            beenden kannst.  Speichere deshalb
+            <<crueltyLevel == 1 ? 'ab und zu' : 'oft'>>, damit du in so
+            einem Fall nicht zu weit zurückgehen musst. ";
 
             if (crueltyLevel == 2)
-                "(You should make a point of keeping all of your old saved
-                positions, too, because you might not always realize
-                immediately when a situation has become impossible.
-                You might find at times that you need to go back further
-                than just the last position that you <i>thought</i>
-                was safe.)";
+                "(Heb am besten auch alle deine alten Spielstände auf, denn
+                du merkst vielleicht nicht immer sofort, wenn eine Lage
+                ausweglos geworden ist.  Manchmal musst du weiter
+                zurückgehen als bis zu dem Spielstand, den du für sicher
+                <i>gehalten</i> hast.)";
 
             break;
         }
 
-        "\bTo save your position, type SAVE at the command prompt.
-        The story will ask you for the name of a disk file to use to store
-        snapshot.  You&rsquo;ll have to specify a filename suitable for
-        your computer system, and the disk will need enough free space
-        to store the file; you&rsquo;ll be told if there&rsquo;s any problem
-        saving the file.  You should use a filename that doesn&rsquo;t already
-        exist on your machine, because the new file will overwrite any
-        existing file with the same name.
+        "\bUm zu speichern, gib SPEICHERN ein.  Die Geschichte fragt dich
+        dann nach dem Namen der Datei, in der der Spielstand gespeichert
+        werden soll.  Der Dateiname muss zu deinem Computer passen, und auf
+        dem Datenträger muss genug Platz sein; wenn es beim Speichern ein
+        Problem gibt, erfährst du es.  Nimm am besten einen Dateinamen, den
+        es noch nicht gibt, denn eine vorhandene Datei mit demselben Namen
+        wird überschrieben.
 
-        \bYou can restore a previously saved position by typing RESTORE
-        at any prompt.  The story will ask you for the name of the file
-        to restore.  After the computer reads the file, everything in
-        the story will be exactly as it was when you saved that file.";
+        \bEinen gespeicherten Spielstand kannst du jederzeit mit LADEN
+        wiederherstellen.  Die Geschichte fragt dich nach dem Namen der
+        Datei.  Danach ist in der Geschichte alles genau so wie zu dem
+        Zeitpunkt, als du die Datei gespeichert hast.";
 
-        "\b<b>Undo</b>
-        \bEven if you haven&rsquo;t saved your position recently, you can
-        usually take back your last few commands with the UNDO command.
-        Each time you type UNDO, the story reverses the effect of one command,
-        restoring the story as it was before you typed that command.  UNDO
-        is limited to taking back the last few commands, so this isn&rsquo;t
-        a substitute for SAVE/RESTORE, but it&rsquo;s very handy if you
-        find your character unexpectedly in a dangerous situation, or you
-        make a mistake you want to take back.";
+        "\b<b>Zurücknehmen</b>
+        \bAuch wenn du schon länger nicht gespeichert hast, kannst du
+        meistens deine letzten paar Befehle mit ZURÜCKNEHMEN (oder UNDO)
+        rückgängig machen.  Jedes Mal macht die Geschichte die Wirkung eines
+        Befehls rückgängig und stellt den Zustand vor diesem Befehl wieder
+        her.  Das geht nur für die letzten paar Befehle, ersetzt also nicht
+        SPEICHERN und LADEN.  Es ist aber sehr praktisch, wenn deine Figur
+        unerwartet in Gefahr gerät oder dir ein Fehler unterlaufen ist.";
     }
 
     /* Other Special Commands chapter */
     showSpecialCmdChapter()
     {
-        "\b<b>Some Other Special Commands</b>
-        \bThe story understands a few other special commands that
-        you might find useful.
+        "\b<b>Weitere besondere Befehle</b>
+        \bDie Geschichte versteht noch ein paar andere besondere Befehle,
+        die nützlich sein können.
 
-        \bAGAIN (or just G): Repeats the last command.  (If your last input
-        line had several commands, only the last single command on the line
-        is repeated.)
-        \bINVENTORY (or just I): Shows what your character is carrying.
-        \bLOOK (or just L): Shows the full description of your
-        character&rsquo;s current location.";
+        \bNOCHMAL (oder einfach G): Wiederholt den letzten Befehl.  (Standen
+        in deiner letzten Eingabe mehrere Befehle, wird nur der letzte
+        davon wiederholt.)
+        \bINVENTAR (oder einfach I): Zeigt, was deine Figur bei sich trägt.
+        \bSCHAU (oder einfach L): Zeigt die vollständige Beschreibung des
+        Ortes, an dem deine Figur gerade ist.";
 
         /* if the exit lister module is active, mention the EXITS command */
         if (gExitLister != nil)
-            "\bEXITS: Shows the list of obvious exits from the current
-            location.
-            \bEXITS ON/OFF/STATUS/LOOK: Controls the way the game
-            displays exit lists.  EXITS ON puts a list of
-            exits in the status line and also lists exits in each room
-            description.  EXITS OFF turns off both of these listings.
-            EXITS STATUS turns on just the status line exit list, and
-            EXITS ROOM turns on only the room description lists.";
-        
-        "\bOOPS: Corrects a single misspelled word in a command, without
-        retyping the entire command.  You can only use OOPS immediately
-        after the story tells you it didn&rsquo;t recognize a word in your
-        previous command.  Type OOPS followed by the corrected word.
-        \bQUIT (or just Q): Terminates the story.
-        \bRESTART: Starts the story over from the beginning.
-        \bRESTORE: Restores a position previously saved with SAVE.
-        \bSAVE: Saves the current position in a disk file.
-        \bSCRIPT: Starts making a transcript of your story session,
-        saving all of the displayed text to a disk file, so that you
-        can peruse it later or print it out.
-        \bSCRIPT OFF: Ends a transcript that you started with SCRIPT. 
-        \bUNDO: Takes back the last command.
-        \bSAVE DEFAULTS: Saves your current settings for things like
-        NOTIFY, EXITS, and FOOTNOTES as defaults.  This means that your
-        settings will be restored automatically the next time you start
-        a new game, or RESTART this one.
-        \bRESTORE DEFAULTS: Explicitly restores the option settings
-        you previously saved with SAVE DEFAULTS. ";
+            "\bAUSGÄNGE: Zeigt die sichtbaren Ausgänge des aktuellen Ortes.
+            \bAUSGÄNGE AN/AUS/STATUS/SCHAU: Legt fest, wie das Spiel die
+            Ausgänge anzeigt.  AUSGÄNGE AN zeigt die Ausgänge in der
+            Statuszeile und in jeder Raumbeschreibung.  AUSGÄNGE AUS schaltet
+            beides ab.  AUSGÄNGE STATUS zeigt sie nur in der Statuszeile und
+            AUSGÄNGE SCHAU nur in den Raumbeschreibungen.";
+
+        "\bOOPS: Verbessert ein einzelnes falsch geschriebenes Wort in
+        einem Befehl, ohne dass du den ganzen Befehl noch einmal eingeben
+        musst.  OOPS geht nur direkt nachdem die Geschichte dir gesagt hat,
+        dass sie ein Wort in deinem letzten Befehl nicht kennt.  Gib OOPS
+        und dann das richtige Wort ein.
+        \bBEENDEN (oder einfach Q): Beendet die Geschichte.
+        \bNEU STARTEN: Fängt die Geschichte von vorn an.
+        \bLADEN: Lädt einen Spielstand, den du mit SPEICHERN gespeichert
+        hast.
+        \bSPEICHERN: Speichert den aktuellen Spielstand in einer Datei.
+        \bMITSCHRIFT: Schreibt alles, was die Geschichte von nun an zeigt,
+        in eine Datei, damit du es später nachlesen oder ausdrucken kannst.
+        \bMITSCHRIFT AUS: Beendet eine Mitschrift, die du mit MITSCHRIFT
+        begonnen hast.
+        \bZURÜCKNEHMEN: Nimmt den letzten Befehl zurück.
+        \bSPEICHERN VOREINSTELLUNGEN: Speichert deine aktuellen
+        Einstellungen, etwa für HINWEISE, AUSGÄNGE und FUSSNOTEN, als
+        Voreinstellungen.  Sie werden dann automatisch übernommen, wenn du
+        das nächste Mal ein Spiel beginnst oder dieses NEU STARTEST.
+        \bLADEN VOREINSTELLUNGEN: Stellt die Einstellungen wieder her, die
+        du zuvor mit SPEICHERN VOREINSTELLUNGEN gespeichert hast. ";
     }
-    
+
     /* Unknown Words chapter */
     showUnknownWordsChapter()
     {
-        "\b<b>Unknown Words</b>
-        \bThe story doesn&rsquo;t pretend to know every word in the English
-        language.  The story might even occasionally use words in its
-        own descriptions that it doesn&rsquo;t understand in commands.  If
-        you type a command with a word the story doesn&rsquo;t know, the
-        story will tell you which word it didn&rsquo;t recognize.  If the
-        story doesn&rsquo;t know a word for something it described, and
-        it doesn&rsquo;t know any synonyms for that thing, you can probably
-        assume that the object is just there as a detail of the setting,
-        and isn&rsquo;t important to the story. ";
+        "\b<b>Unbekannte Wörter</b>
+        \bDie Geschichte tut nicht so, als würde sie jedes deutsche Wort
+        kennen.  Es kann sogar vorkommen, dass sie in ihren eigenen
+        Beschreibungen Wörter verwendet, die sie in Befehlen nicht versteht.
+        Wenn du einen Befehl mit einem Wort eingibst, das die Geschichte
+        nicht kennt, sagt sie dir, welches Wort sie nicht erkannt hat.
+        Kennt die Geschichte kein Wort für etwas, das sie beschrieben hat,
+        und auch keine Synonyme dafür, kannst du meistens davon ausgehen,
+        dass der Gegenstand nur zur Kulisse gehört und für die Geschichte
+        unwichtig ist. ";
     }
 
     /* Ambiguous Commands chapter */
     showAmbiguousCmdChapter()
     {
-        "\b<b>Ambiguous Commands</b>
-        \bIf you type a command that leaves out some important information,
-        the story will try its best to figure out what you mean.  Whenever
-        it&rsquo;s reasonably obvious from context what you mean, the story
-        will make an assumption about the missing information and proceed
-        with the command.  The story will point out what it&rsquo;s assuming
-        in these cases, to avoid any confusion from a mismatch between the
-        story&rsquo;s assumptions and yours.  For example:
+        "\b<b>Unklare Befehle</b>
+        \bWenn in einem Befehl wichtige Angaben fehlen, versucht die
+        Geschichte so gut wie möglich herauszufinden, was du meinst.  Ist
+        aus dem Zusammenhang einigermaßen klar, was gemeint ist, ergänzt
+        die Geschichte die fehlende Angabe und führt den Befehl aus.  Sie
+        sagt dir dann, was sie angenommen hat, damit es keine
+        Missverständnisse gibt.  Zum Beispiel:
 
         \b
-        \n\t &gt;TIE THE ROPE
-        \n\t (to the hook)
-        \n\t The rope is now tied to the hook.  The end of the
-        \n\t rope nearly reaches the floor of the pit below.
-        
-        \bIf the command is ambiguous enough that the story can&rsquo;t
-        safely make an assumption, you&rsquo;ll be asked for more
-        information.  You can answer these questions by typing the
-        missing information.
+        \n\t &gt;BEFESTIGE DAS SEIL
+        \n\t (am Haken)
+        \n\t Das Seil ist jetzt am Haken befestigt.  Sein Ende
+        \n\t reicht fast bis auf den Boden der Grube.
+
+        \bIst der Befehl so unklar, dass die Geschichte nichts Sicheres
+        annehmen kann, fragt sie dich nach weiteren Angaben.  Du kannst
+        diese Fragen beantworten, indem du die fehlende Angabe eingibst.
 
         \b
-        \n\t &gt;UNLOCK THE DOOR
-        \n\t What do you want to unlock it with?
+        \n\t &gt;SCHLIESS DIE TÜR AUF
+        \n\t Womit willst du die Tür aufschließen?
         \b
-        \n\t &gt;KEY
-        \n\t Which key do you mean, the gold key, or the silver key?
+        \n\t &gt;SCHLÜSSEL
+        \n\t Was ist gemeint: der goldene Schlüssel oder der silberne
+        \n\t Schlüssel?
         \b
-        \n\t &gt;GOLD
-        \n\t Unlocked.
+        \n\t &gt;GOLDENEN
+        \n\t Aufgeschlossen.
 
-        \bIf the story asks you one of these questions, and you decide
-        that you don&rsquo;t want to proceed with the original command after
-        all, you can just type in a brand new command instead of answering
-        the question.";
+        \bWenn dir die Geschichte so eine Frage stellt und du den
+        ursprünglichen Befehl doch nicht ausführen willst, kannst du statt
+        einer Antwort einfach einen ganz neuen Befehl eingeben.";
     }
 
     /* Advance Command Formats chapter */
     showAdvancedCmdChapter()
     {
-        "\b<b>Advanced Command Formats</b>
-        \bOnce you get comfortable with entering commands, you might
-        be interested to know about some more complex command formats
-        that the story will accept.  These advanced commands are all
-        completely optional, because you can always do the same things
-        with the simpler formats we&rsquo;ve talked about so far, but
-        experienced players often like the advanced formats because
-        they can save you a little typing.
+        "\b<b>Fortgeschrittene Befehlsformen</b>
+        \bWenn du dich an das Eingeben von Befehlen gewöhnt hast,
+        interessieren dich vielleicht ein paar kompliziertere Befehlsformen,
+        die die Geschichte auch versteht.  Sie sind alle freiwillig, denn du
+        kannst dasselbe immer auch mit den einfachen Formen erreichen, die
+        wir bisher besprochen haben.  Erfahrene Spieler mögen sie aber oft,
+        weil sie ein wenig Tipparbeit sparen.
 
-        \b<b>Using Multiple Objects at Once</b>
-        \bIn most commands, you can operate on multiple objects in
-        a single command.  Use the word AND, or a comma, to separate
-        one object from another:
+        \b<b>Mehrere Gegenstände auf einmal</b>
+        \bIn den meisten Befehlen kannst du mehrere Gegenstände auf einmal
+        angeben.  Trenne sie mit dem Wort UND oder mit einem Komma:
 
         \b
-        \n\t TAKE THE BOX, THE FLOPPY DISK, AND THE ROPE
-        \n\t PUT DISK AND ROPE IN BOX
-        \n\t DROP BOX AND ROPE
-        
-        \bYou can use the words ALL and EVERYTHING to refer to everything
-        applicable to your command, and you can use EXCEPT or BUT
-        (right after the word ALL) to exclude specific objects:
+        \n\t NIMM DIE KISTE, DIE DISKETTE UND DAS SEIL
+        \n\t LEG DISKETTE UND SEIL IN DIE KISTE
+        \n\t LASS KISTE UND SEIL FALLEN
+
+        \bMit den Wörtern ALLES und ALLE beziehst du dich auf alles, was zu
+        deinem Befehl passt, und mit AUSSER (direkt nach ALLES) nimmst du
+        einzelne Gegenstände aus:
 
         \b
-        \n\t TAKE ALL
-        \n\t PUT ALL BUT DISK AND ROPE INTO BOX
-        \n\t TAKE EVERYTHING OUT OF THE BOX
-        \n\t TAKE ALL OFF SHELF
+        \n\t NIMM ALLES
+        \n\t LEG ALLES AUSSER DISKETTE UND SEIL IN DIE KISTE
+        \n\t NIMM ALLES AUS DER KISTE
+        \n\t NIMM ALLES VOM REGAL
 
-        \bALL refers to everything that makes sense for your command,
-        excluding things inside other objects matching the ALL.  For example,
-        if you&rsquo;re carrying a box and a rope, and the box contains
-        a floppy disk, typing DROP ALL will drop the box and the rope,
-        and the floppy will remain in the box.
+        \bALLES meint alles, was für deinen Befehl Sinn ergibt, aber nicht
+        die Dinge, die in anderen von ALLES erfassten Gegenständen liegen.
+        Wenn du zum Beispiel eine Kiste und ein Seil trägst und in der
+        Kiste eine Diskette liegt, lässt LASS ALLES FALLEN die Kiste und das
+        Seil fallen, und die Diskette bleibt in der Kiste.
 
-        \b<b><q>It</q> and <q>Them</q></b>
-        \bYou can use IT and THEM to refer to the last object or objects
-        that you used in a command:
-
-        \b
-        \n\t TAKE THE BOX
-        \n\t OPEN IT
-        \n\t TAKE THE DISK AND THE ROPE
-        \n\t PUT THEM IN THE BOX
-
-        \b<b>Multiple Commands At Once</b>
-        \bYou can put multiple commands on a single input line by
-        separating the commands with periods or the word THEN, or
-        with a comma or AND.  For example:
+        \b<b><q>Es</q>, <q>ihn</q>, <q>sie</q></b>
+        \bMit ES, IHN, SIE und IHM beziehst du dich auf den Gegenstand oder
+        die Gegenstände, die du im letzten Befehl verwendet hast.  Nimm das
+        Fürwort, das zu dem Gegenstand passt:
 
         \b
-        \n\t TAKE THE DISK AND PUT IT IN THE BOX
-        \n\t TAKE BOX. OPEN IT.
-        \n\t UNLOCK THE DOOR WITH THE KEY. OPEN IT, THEN GO NORTH.
+        \n\t NIMM DIE KISTE
+        \n\t ÖFFNE SIE
+        \n\t NIMM DIE DISKETTE UND DAS SEIL
+        \n\t LEG SIE IN DIE KISTE
 
-        \b If the story doesn&rsquo;t understand one of the commands, it will
-        tell you what it couldn&rsquo;t understand, and ignore everything after
-        that on the line.";
+        \b<b>Mehrere Befehle auf einmal</b>
+        \bDu kannst mehrere Befehle in eine Eingabezeile schreiben, wenn du
+        sie mit Punkten oder dem Wort DANN trennst, oder mit einem Komma
+        oder UND.  Zum Beispiel:
+
+        \b
+        \n\t NIMM DIE DISKETTE UND LEG SIE IN DIE KISTE
+        \n\t NIMM DIE KISTE. ÖFFNE SIE.
+        \n\t SCHLIESS DIE TÜR MIT DEM SCHLÜSSEL AUF. ÖFFNE SIE, DANN GEH NACH
+            NORDEN.
+
+        \b Versteht die Geschichte einen der Befehle nicht, sagt sie dir,
+        was sie nicht verstanden hat, und lässt den Rest der Zeile weg.";
     }
 
     /* General Tips chapter */
     showTipsChapter()
     {
-        "\b<b>A Few Tips</b>
-        \bNow that you know the technical details of entering commands,
-        you might be interested in some strategy pointers.  Here are
-        a few techniques that experienced interactive fiction players use
-        when approaching a story.
+        "\b<b>Ein paar Tipps</b>
+        \bJetzt, wo du weißt, wie man Befehle eingibt, interessieren dich
+        vielleicht ein paar Ratschläge zum Vorgehen.  Hier sind ein paar
+        Methoden, die erfahrene Spieler von Textadventures anwenden.
 
-        \bEXAMINE everything, especially when you enter a new location
-        for the first time.  Looking at objects will often reveal details
-        that aren&rsquo;t mentioned in the broader description of the location.
-        If examining an object mentions detailed parts of the object,
-        examine them as well.
+        \bUNTERSUCHE alles, besonders wenn du einen Ort zum ersten Mal
+        betrittst.  Wenn du dir Gegenstände ansiehst, entdeckst du oft
+        Einzelheiten, die in der Beschreibung des Ortes nicht vorkommen.
+        Erwähnt die Beschreibung eines Gegenstands einzelne Teile davon,
+        untersuche auch diese.
 
-        \bMake a map, if the story has more than a few locations.  When
-        you encounter a new location for the first time, note all of its
-        exits; this will make it easy to see at a glance if there are any
-        exits you haven&rsquo;t explored yet.  If you get stuck, you can scan
-        your map for any unexplored areas, where you might find what
-        you&rsquo;re looking for.
+        \bZeichne eine Karte, wenn die Geschichte mehr als ein paar Orte
+        hat.  Notiere bei jedem neuen Ort alle Ausgänge; so siehst du auf
+        einen Blick, ob es Ausgänge gibt, die du noch nicht erkundet hast.
+        Wenn du feststeckst, kannst du auf der Karte nach unerforschten
+        Gegenden suchen, in denen du vielleicht findest, was du suchst.
 
-        \bIf the story doesn&rsquo;t recognize a word or any of its synonyms,
-        the object you&rsquo;re trying to manipulate probably isn&rsquo;t
-        important to the story.  If you try manipulating something, and the
-        story responds with something like <q>that isn&rsquo;t important,</q>
-        you can probably just ignore the object; it&rsquo;s most likely just
-        there as scenery, to make the setting more detailed.
+        \bErkennt die Geschichte ein Wort und alle seine Synonyme nicht, ist
+        der Gegenstand, mit dem du etwas tun willst, wahrscheinlich
+        unwichtig.  Antwortet die Geschichte auf einen Versuch mit etwas wie
+        <q>Das ist unwichtig</q>, kannst du den Gegenstand vermutlich
+        übergehen; er gehört höchstwahrscheinlich nur zur Kulisse, damit die
+        Umgebung lebendiger wirkt.
 
-        \bIf you&rsquo;re trying to accomplish something, and nothing you do
-        seems to work, pay attention to what&rsquo;s going wrong.  If
-        everything you try is met with utter dismissal (<q>nothing
-        happens</q> or <q>that&rsquo;s not something you can open</q>), you
-        might simply be on the wrong track; step back and think about other
-        ways of approaching the problem.  If the response is something more
-        specific, it might be a clue. <q>The guard says <q>you can&rsquo;t
-        open that here!</q>\ and snatches the box from your hands</q> &mdash;
-        this might indicate that you have to get the guard to leave, or
-        that you should take the box somewhere else before you open it,
-        for example.
+        \bWenn du etwas erreichen willst und nichts zu klappen scheint, achte
+        darauf, was schiefgeht.  Wird alles, was du versuchst, glatt
+        abgewiesen (<q>Nichts passiert</q> oder <q>Das kannst du nicht
+        öffnen</q>), bist du vielleicht einfach auf dem falschen Weg; tritt
+        einen Schritt zurück und überleg dir andere Wege.  Ist die Antwort
+        genauer, kann sie ein Hinweis sein.  <q>Die Wache sagt <q>Das wird
+        hier nicht geöffnet!</q>\ und reißt dir die Kiste aus den
+        Händen</q> &mdash; das könnte zum Beispiel heißen, dass du die Wache
+        loswerden musst oder dass du die Kiste woanders öffnen solltest.
 
-        \bIf you get completely stuck, you might try setting aside the
-        current puzzle and working on a different problem for a while.
-        You might even want to save your position and take a break from
-        the game.  The solution to the problem that&rsquo;s been
-        thwarting your progress might come to you in a flash of insight
-        when you least expect it, and those moments of insight can be
-        incredibly rewarding.  Some stories are best appreciated when
-        played over a period of days, weeks, or even months; if you&rsquo;re
-        enjoying the story, why rush through it?
+        \bWenn du gar nicht weiterkommst, leg das aktuelle Rätsel eine Weile
+        beiseite und kümmere dich um etwas anderes.  Vielleicht willst du
+        auch speichern und eine Pause einlegen.  Die Lösung für das Problem,
+        das dich aufhält, fällt dir vielleicht ganz plötzlich ein, wenn du
+        am wenigsten damit rechnest, und solche Momente sind unglaublich
+        befriedigend.  Manche Geschichten genießt man am besten über Tage,
+        Wochen oder sogar Monate hinweg; wenn dir die Geschichte gefällt,
+        warum solltest du hindurchhetzen?
 
-        \bFinally, if all else fails, you can try asking for help.  A
-        great place to go for hints is the Usenet newsgroup
-        <a href='news:rec.games.int-fiction'>rec.games.int-fiction</a>. ";
+        \bWenn gar nichts mehr hilft, kannst du um Hilfe bitten.  Ein guter
+        Ort für Tipps ist das (englischsprachige) Forum
+        <a href='https://intfiction.org'>intfiction.org</a>. ";
 
         "\n";
     }
@@ -995,9 +946,11 @@ DefineSystemAction(Instructions)
 
 /* ------------------------------------------------------------------------ */
 /*
- *   define the INSTRUCTIONS command's grammar 
+ *   define the INSTRUCTIONS command's grammar
  */
-VerbRule(instructions) 'instructions' : InstructionsAction
+VerbRule(instructions)
+    'anleitung' | 'spielanleitung' | 'anleitungen' | 'instructions'
+    : InstructionsAction
 ;
 
 
@@ -1008,20 +961,20 @@ VerbRule(instructions) 'instructions' : InstructionsAction
  *   displaying a menu that lists the chapters.  This way, players can
  *   easily go directly to the chapters they're most interested in, but
  *   can also still read through the whole thing fairly easily.
- *   
+ *
  *   To avoid creating an unnecessary dependency on the menu subsystem for
  *   games that don't want the menu-style instructions, we'll only define
  *   the menu objects if the preprocessor symbol INSTRUCTIONS_MENU is
  *   defined.  So, if you want to use the menu-style instructions, just
- *   add -D INSTRUCTIONS_MENU to your project makefile.  
+ *   add -D INSTRUCTIONS_MENU to your project makefile.
  */
 #ifdef INSTRUCTIONS_MENU
 
 /* a base class for the instruction chapter menus */
 class InstructionsMenu: MenuLongTopicItem
-    /* 
+    /*
      *   present the instructions in "chapter" format, so that we can
-     *   navigate from one chapter directly to the next 
+     *   navigate from one chapter directly to the next
      */
     isChapterMenu = true
 
@@ -1041,52 +994,52 @@ InstructionsMenu template 'title' ->chapterProp;
  *   The main instructions menu.  This can be used as a top-level menu;
  *   just call the 'display()' method on this object to display the menu.
  *   This can also be used as a sub-menu of any other menu, simply by
- *   inserting this menu into a parent menu's 'contents' list.  
+ *   inserting this menu into a parent menu's 'contents' list.
  */
-topInstructionsMenu: MenuItem 'How to Play Interactive Fiction';
+topInstructionsMenu: MenuItem 'So spielt man Textadventures';
 
 /* the chapter menus */
 + MenuLongTopicItem
     isChapterMenu = true
-    title = 'Introduction'
+    title = 'Einleitung'
     heading = nil
     menuContents()
     {
-        "\b<b>Introduction</b>
-        \bWelcome!  If you&rsquo;ve never played Interactive Fiction
-        before, these instructions are designed to help you
-        get started.  If you already know how to play this kind
-        of game, you can probably skip the full instructions, but
-        you might want to type ABOUT at the command prompt for a
-        summary of the special features of this story.
+        "\b<b>Einleitung</b>
+        \bWillkommen!  Wenn du noch nie ein Textadventure gespielt hast,
+        helfen dir diese Anleitungen beim Einstieg.  Wenn du diese Art von
+        Spiel schon kennst, kannst du die ausführliche Anleitung vermutlich
+        überspringen.  Vielleicht möchtest du aber INFO eingeben, um eine
+        Übersicht über die Besonderheiten dieser Geschichte zu bekommen.
         \b
-        To make the instructions easier to navigate, they&rsquo;re
-        broken up into chapters. ";
+        Damit du dich in der Anleitung leichter zurechtfindest, ist sie in
+        Kapitel aufgeteilt. ";
 
         if (curKeyList != nil && curKeyList.length() > 0)
-            "At the end of each chapter, just press
-            <b><<curKeyList[M_SEL][1].toUpper()>></b> to proceed to
-            the next chapter, or <b><<curKeyList[M_PREV][1].toUpper()>></b>
-            to return to the chapter list. ";
+            "Drück am Ende jedes Kapitels einfach
+            <b><<curKeyList[M_SEL][1].toUpper()>></b>, um zum nächsten
+            Kapitel zu gelangen, oder <b><<curKeyList[M_PREV][1].toUpper()>></b>,
+            um zur Liste der Kapitel zurückzukehren. ";
         else
-            "To flip through the chapters, click on the links or
-            use the Left/Right arrow keys. ";
+            "Um durch die Kapitel zu blättern, klick auf die Links oder
+            benutze die Pfeiltasten nach links und rechts. ";
     }
 ;
 
-+ InstructionsMenu 'Entering Commands' ->(&showCommandsChapter);
-+ InstructionsMenu 'Command Abbreviations' ->(&showAbbrevChapter);
-+ InstructionsMenu 'Travel' ->(&showTravelChapter);
-+ InstructionsMenu 'Manipulating Objects' ->(&showObjectsChapter);
-+ InstructionsMenu 'Interacting with Other Characters'
++ InstructionsMenu 'Befehle eingeben' ->(&showCommandsChapter);
++ InstructionsMenu 'Abkürzungen' ->(&showAbbrevChapter);
++ InstructionsMenu 'Sich bewegen' ->(&showTravelChapter);
++ InstructionsMenu 'Mit Gegenständen umgehen' ->(&showObjectsChapter);
++ InstructionsMenu 'Mit anderen Figuren umgehen'
     ->(&showConversationChapter);
-+ InstructionsMenu 'Time' ->(&showTimeChapter);
-+ InstructionsMenu 'Saving and Restoring' ->(&showSaveRestoreChapter);
-+ InstructionsMenu 'Other Special Commands' ->(&showSpecialCmdChapter);
-+ InstructionsMenu 'Unknown Words' ->(&showUnknownWordsChapter);
-+ InstructionsMenu 'Ambiguous Commands' ->(&showAmbiguousCmdChapter);
-+ InstructionsMenu 'Advanced Command Formats' ->(&showAdvancedCmdChapter);
-+ InstructionsMenu 'A Few Tips' ->(&showTipsChapter);
++ InstructionsMenu 'Zeit' ->(&showTimeChapter);
++ InstructionsMenu 'Speichern und Laden' ->(&showSaveRestoreChapter);
++ InstructionsMenu 'Weitere besondere Befehle' ->(&showSpecialCmdChapter);
++ InstructionsMenu 'Unbekannte Wörter' ->(&showUnknownWordsChapter);
++ InstructionsMenu 'Unklare Befehle' ->(&showAmbiguousCmdChapter);
++ InstructionsMenu 'Fortgeschrittene Befehlsformen'
+    ->(&showAdvancedCmdChapter);
++ InstructionsMenu 'Ein paar Tipps' ->(&showTipsChapter);
 
 #endif /* INSTRUCTIONS_MENU */
 
